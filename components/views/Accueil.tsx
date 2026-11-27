@@ -3,6 +3,7 @@
 import type { Vals } from '@/components/site-vals';
 import { cssToStyle } from '@/lib/css';
 import PortesAccueil from '@/components/PortesAccueil';
+import BandeauPrix from '@/components/BandeauPrix';
 
 /**
  * Accueil — balisage repris tel quel de la maquette Claude Design.
@@ -253,6 +254,9 @@ export default function Accueil(v: Vals) {
               </div>
             </div>
           </section>
+
+          {/* Ajout hors maquette : bandeau de prix sur téléphone (components/BandeauPrix.tsx). */}
+          <BandeauPrix low={v.estLow} high={v.estHigh} />
 
           {/* APERÇU RÉALISATIONS */}
           <section style={{ background: "#F7F7F4", padding: "clamp(84px,12vw,160px) 0" }}>
