@@ -36,7 +36,9 @@ function choisir(modeles: ModeleCard[], niveau: string, garage: string): ModeleC
   const liste = modeles.filter((m) => m.niveau === niveau && m.name in GARAGE);
   const score = (m: ModeleCard) => {
     const g = GARAGE[m.name];
-    if (garage === 'Sans') return g === null ? 0 : 1;
+    // « Sans garage » : aucun modèle n'est attesté sans garage, et tout modèle
+    // peut se construire sans. On ne classe donc pas sur ce critère.
+    if (garage === 'Sans') return 0;
     return g === garage ? 0 : g === null ? 2 : 1;
   };
   return [...liste].sort((a, b) => score(a) - score(b)).slice(0, 3);
