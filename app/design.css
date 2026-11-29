@@ -416,12 +416,9 @@ a:hover{color:#111412;}
 .me-porte{aspect-ratio:4/3;}
 @media(max-width:900px){.me-porte{aspect-ratio:3/4;}}
 
-/* Bandeau de prix du simulateur, téléphone seulement (components/BandeauPrix.tsx). */
-.me-bandeau-prix{display:none;}
-@media(max-width:900px){
-  .me-bandeau-prix{display:block;position:fixed;left:0;right:0;bottom:0;z-index:128;transform:translateY(115%);transition:transform .35s cubic-bezier(.16,.84,.44,1);}
-  .me-bandeau-prix-v2{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));}
-  .me-bandeau-prix-on{transform:none;}
-  html.me-prix-ouvert .me-wa{bottom:104px !important;}
-  html.me-prix-ouvert [data-totop]{bottom:176px !important;}
-}
+/* Bandeau de prix du simulateur, téléphone et ordinateur (components/BandeauPrix.tsx). */
+.me-bandeau-prix{position:fixed;left:0;right:0;bottom:0;z-index:128;transform:translateY(115%);transition:transform .35s cubic-bezier(.16,.84,.44,1);}
+.me-bandeau-prix-v2{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));}
+.me-bandeau-prix-on{transform:none;}
+html.me-prix-ouvert .me-wa{bottom:104px !important;}
+html.me-prix-ouvert [data-totop]{bottom:176px !important;}

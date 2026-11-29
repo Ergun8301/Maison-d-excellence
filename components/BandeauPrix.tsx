@@ -10,9 +10,8 @@ import { useEffect, useState } from 'react';
  * « valide » son estimation. Ce bandeau, collé en bas de l'écran, montre la
  * fourchette en direct et mène au formulaire existant (inchangé).
  *
- * Il n'apparaît que sur téléphone (≤ 900 px, voir .me-bandeau-prix dans
- * design.css), seulement quand les critères sont à l'écran, et disparaît dès
- * que le formulaire d'estimation est visible.
+ * Il apparaît sur téléphone et sur ordinateur, seulement quand on règle les
+ * critères alors que la carte du prix est hors de l'écran (voir `visible`).
  *
  * Trois mises en page à comparer (VARIANTE).
  */
@@ -31,23 +30,40 @@ function allerAuFormulaire() {
 
 export default function BandeauPrix({ low, high, variante = VARIANTE }: { low: string; high: string; variante?: Variante }) {
   const [criteres, setCriteres] = useState(false);
+  const [prix, setPrix] = useState(false);
   const [formulaire, setFormulaire] = useState(false);
+  const [ordinateur, setOrdinateur] = useState(false);
 
   useEffect(() => {
     const crit = document.getElementById('estimation');
     const form = document.querySelector('form[name="estimation"]');
-    if (!crit || !form) return;
-    const o1 = new IntersectionObserver(([e]) => setCriteres(e.isIntersecting), { threshold: 0.15 });
-    const o2 = new IntersectionObserver(([e]) => setFormulaire(e.isIntersecting), { threshold: 0.2 });
-    o1.observe(crit);
-    o2.observe(form);
+    // Les chiffres de la fourchette, dans la carte sombre « Votre estimation »
+    // (le bloc qui suit l'en-tête de la carte, seul h3 de ce nom).
+    const carte = [...document.querySelectorAll('h3')].find((h) => h.textContent?.trim() === 'Votre estimation')?.parentElement?.nextElementSibling;
+    if (!crit || !form || !carte) return;
+    const obs = [
+      new IntersectionObserver(([e]) => setCriteres(e.isIntersecting), { threshold: 0.15 }),
+      new IntersectionObserver(([e]) => setPrix(e.intersectionRatio > 0.9), { threshold: [0, 0.9, 1] }),
+      new IntersectionObserver(([e]) => setFormulaire(e.isIntersecting), { threshold: 0.2 }),
+    ];
+    obs[0].observe(crit);
+    obs[1].observe(carte);
+    obs[2].observe(form);
+    const mq = window.matchMedia('(min-width: 901px)');
+    const maj = () => setOrdinateur(mq.matches);
+    maj();
+    mq.addEventListener('change', maj);
     return () => {
-      o1.disconnect();
-      o2.disconnect();
+      obs.forEach((o) => o.disconnect());
+      mq.removeEventListener('change', maj);
     };
   }, []);
 
-  const visible = criteres && !formulaire;
+  // Le bandeau s'affiche quand on règle les critères sans voir la carte du prix.
+  // Sur téléphone, il s'efface aussi dès que le formulaire est à l'écran. Sur
+  // ordinateur, le formulaire est à côté des derniers critères : le bandeau y
+  // reste, son bouton y mène directement.
+  const visible = criteres && !prix && (ordinateur || !formulaire);
 
   // Les boutons flottants (WhatsApp, retour en haut) remontent au-dessus du
   // bandeau, comme ils le font déjà au-dessus du bandeau de consentement.
@@ -75,6 +91,7 @@ export default function BandeauPrix({ low, high, variante = VARIANTE }: { low: s
     return (
       <div className={cls} aria-hidden={!visible}>
         <div style={{ background: '#FFFFFF', borderTop: '1px solid rgba(17,20,18,0.1)', boxShadow: '0 -18px 40px -24px rgba(17,20,18,0.5)', padding: '14px 18px calc(14px + env(safe-area-inset-bottom))' }}>
+          <div style={{ maxWidth: '760px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#77807A', fontWeight: 600 }}>
             <span style={{ flex: 1, height: '3px', borderRadius: '3px', background: '#2E5A49' }} />
             <span style={{ flex: 1, height: '3px', borderRadius: '3px', background: 'rgba(17,20,18,0.12)' }} />
@@ -87,6 +104,7 @@ export default function BandeauPrix({ low, high, variante = VARIANTE }: { low: s
             <button type="button" onClick={allerAuFormulaire} tabIndex={visible ? 0 : -1} style={{ border: 'none', cursor: 'pointer', padding: '13px 18px', borderRadius: '100px', background: '#2E5A49', color: '#fff', fontFamily: 'inherit', fontSize: '14px', fontWeight: 600, whiteSpace: 'nowrap' }}>
               Valider →
             </button>
+          </div>
           </div>
         </div>
       </div>
