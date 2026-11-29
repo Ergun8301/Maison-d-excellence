@@ -18,7 +18,7 @@ import { useEffect, useState } from 'react';
  */
 
 export type Variante = 'v1' | 'v2' | 'v3';
-export const VARIANTE: Variante = 'v1';
+export const VARIANTE: Variante = 'v3';
 
 const SERIF = "'Cormorant Garamond',serif";
 
