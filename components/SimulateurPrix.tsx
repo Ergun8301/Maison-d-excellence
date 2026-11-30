@@ -130,7 +130,7 @@ export default function SimulateurPrix() {
             <input type="hidden" name="form-name" value="estimation" />
             <input type="hidden" name="configuration" value={v.estResume} />
             <p style={{ display: 'none' }}><label>Ne pas remplir : <input name="piege" /></label></p>
-            <div style={{ fontFamily: SERIF, fontSize: '21px', color: '#fff', lineHeight: 1.15 }}>Recevoir le chiffrage détaillé</div>
+            <div className="me-sim-titre-form" style={{ fontFamily: SERIF, fontSize: '21px', color: '#fff', lineHeight: 1.15 }}>Recevoir le chiffrage détaillé</div>
             <input required name="nom" type="text" placeholder="Nom et prénom" aria-label="Nom et prénom" autoComplete="name" className={CHAMP} />
             <div className="me-sim-g2">
               <input required name="telephone" type="tel" placeholder="Téléphone" aria-label="Téléphone" autoComplete="tel" className={CHAMP} />

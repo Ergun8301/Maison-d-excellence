@@ -419,7 +419,7 @@ a:hover{color:#111412;}
 @media(max-width:900px){.me-porte{aspect-ratio:3/4;}}
 
 /* Simulateur de l'accueil (components/SimulateurPrix.tsx) : critères + prix + formulaire dans un seul écran */
-.me-sim{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);min-height:calc(100svh - 150px);border-radius:16px;box-shadow:0 50px 90px -60px rgba(17,20,18,.55);}
+.me-sim{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);min-height:min(calc(100svh - 40px),880px);scroll-margin-top:16px;border-radius:16px;box-shadow:0 50px 90px -60px rgba(17,20,18,.55);}
 .me-sim-crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:space-between;gap:24px 28px;padding:clamp(26px,3vw,44px);background:#FFFFFF;border:1px solid rgba(17,20,18,.08);border-right:0;border-radius:16px 0 0 16px;}
 .me-sim-large{grid-column:1 / -1;}
 .me-sim-prix{background:#111412;color:#F7F7F4;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:clamp(26px,2.8vw,40px);border-radius:0 16px 16px 0;}
@@ -449,7 +449,7 @@ a:hover{color:#111412;}
 .me-sim-envoi{cursor:pointer;width:100%;margin-top:4px;padding:16px;border:none;border-radius:100px;background:linear-gradient(180deg,#D4B57E 0%,#C7A66E 100%);color:#111412;font-family:inherit;font-size:14.5px;font-weight:700;box-shadow:0 16px 30px -16px rgba(199,166,110,.85),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s,filter .2s;}
 .me-sim-envoi:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 20px 36px -16px rgba(199,166,110,1),inset 0 1px 0 rgba(255,255,255,.35);}
 @media(max-width:900px){
-  .me-sim{grid-template-columns:minmax(0,1fr);min-height:calc(100svh - 112px);}
+  .me-sim{grid-template-columns:minmax(0,1fr);min-height:0;scroll-margin-top:12px;}
   .me-sim-crit{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 12px;padding:18px 16px;border-right:1px solid rgba(17,20,18,.08);border-bottom:0;border-radius:16px 16px 0 0;}
   .me-sim-gar{order:1}.me-sim-ch{order:2}.me-sim-niv{order:3}.me-sim-vs{order:4}
   .me-sim-pils{gap:6px;}
@@ -460,6 +460,17 @@ a:hover{color:#111412;}
   .me-sim-champ{padding:12px 12px;font-size:16px;}
   .me-sim-envoi{padding:15px;}
   .me-sim-recap{display:none;}
+  .me-sim-titre-form{display:none;}
+}
+/* Téléphones peu hauts (Android 360×780, iPhone mini…) : on resserre pour garder le bouton d'envoi dans l'écran */
+@media(max-width:900px) and (max-height:820px){
+  .me-sim-crit{gap:10px 10px;padding:12px 14px 14px;}
+  .me-sim-pil{padding:9px 3px;}
+  .me-sim-prix{padding:14px 14px 16px;gap:10px;}
+  .me-sim-form{gap:8px;}
+  .me-sim-champ{padding:10px 12px;}
+  .me-sim-envoi{padding:13px;}
+  .me-sim-chiffre{font-size:26px;}
 }
 /* Pendant que le simulateur est à l'écran (téléphone), WhatsApp et « haut de page » s'effacent */
 html.me-prix-ouvert .me-wa,html.me-prix-ouvert [data-totop]{opacity:0 !important;pointer-events:none !important;transition:opacity .25s;}
