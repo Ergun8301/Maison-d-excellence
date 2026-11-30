@@ -10,7 +10,7 @@ import SimulateurPrix from '@/components/SimulateurPrix';
  * sont identiques au fichier de référence dans design/.
  */
 export default function Accueil(v: Vals) {
-  const { avis, avisCount, avisUrl, estNotSent, estResume, estSent, goContact, goEntreprise, goEstimation, goModeles, goRealisations, onEstSubmit } = v;
+  const { avis, avisCount, avisUrl, goContact, goEntreprise, goEstimation, goModeles, goRealisations } = v;
   return (
     <>
       <main data-screen-label="Accueil">
@@ -110,37 +110,6 @@ export default function Accueil(v: Vals) {
               </div>
 
               <SimulateurPrix />
-              <p className="me-sim-note" style={{ margin: "14px 0 0", fontSize: "12.5px", color: "#8D948E", lineHeight: "1.6" }}>Clé en main : maison livrée prête à vivre. Prêt à finir : hors d'air, isolation, cloisons et réseaux posés, finitions à votre charge. Hors d'eau / hors d'air : gros œuvre, charpente, couverture et menuiseries extérieures. Le vide sanitaire isole la maison du sol ; nous le recommandons sur la plupart des terrains de la Plaine de l'Ain. Prix hors terrain, frais de notaire, viabilisation et taxe d'aménagement ; seule une étude personnalisée engage l'entreprise.</p>
-
-                  <div className="me-sim-form" data-reveal="" style={{ maxWidth: "760px", margin: "clamp(22px,2.6vw,34px) auto 0", background: "#FFFFFF", border: "1px solid rgba(17,20,18,0.08)", borderRadius: "12px", padding: "clamp(24px,3vw,38px)", boxShadow: "0 40px 80px -60px rgba(17,20,18,0.5)" }}>
-                {(estSent) ? (<>
-                  <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-                    <div style={{ width: "50px", height: "50px", flex: "none", borderRadius: "50%", background: "#2E5A49", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: "23px" }}>✓</div>
-                    <div>
-                      <h3 style={{ margin: "0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "400", fontSize: "clamp(21px,2.2vw,27px)", color: "#111412", lineHeight: "1.12" }}>Demande enregistrée</h3>
-                      <p style={{ margin: "7px 0 0", color: "#565B56", fontSize: "14px", lineHeight: "1.65" }}>Chiffrage détaillé sous 48 h ouvrées, poste par poste.</p>
-                    </div>
-                  </div>
-                </>) : null}
-                {(estNotSent) ? (<>
-                  <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "16px" }}>
-                    <h3 style={{ margin: "0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "400", fontSize: "clamp(21px,2.2vw,28px)", color: "#111412", lineHeight: "1.12" }}>Recevoir le détail par mail</h3>
-                    <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.18em", textTransform: "uppercase", color: "#8D948E", whiteSpace: "nowrap" }}>3 champs</span>
-                  </div>
-                  <form onSubmit={onEstSubmit} name="estimation" method="POST" data-netlify="true" data-netlify-honeypot="piege" style={{ marginTop: "clamp(18px,2vw,24px)", display: "flex", flexDirection: "column", gap: "12px" }}><input type="hidden" name="form-name" value="estimation" /><input type="hidden" name="configuration" value={estResume} /><p style={{ display: "none" }}><label>Ne pas remplir : <input name="piege" /></label></p>
-                    <input required={true} name="nom" type="text" placeholder="Nom et prénom" aria-label="Nom et prénom" style={{ width: "100%", padding: "15px 16px", border: "1px solid rgba(17,20,18,0.16)", borderRadius: "6px", background: "#fff", fontFamily: "inherit", fontSize: "15px", color: "#111412", outline: "none" }} style-focus="border-color:#2E5A49;box-shadow:0 0 0 3px rgba(46,90,73,0.14);" />
-                    <div className="me-g2" style={{ gap: "12px" }}>
-                      <input required={true} name="telephone" type="tel" placeholder="Téléphone" aria-label="Téléphone" style={{ width: "100%", padding: "15px 16px", border: "1px solid rgba(17,20,18,0.16)", borderRadius: "6px", background: "#fff", fontFamily: "inherit", fontSize: "15px", color: "#111412", outline: "none" }} style-focus="border-color:#2E5A49;box-shadow:0 0 0 3px rgba(46,90,73,0.14);" />
-                      <input required={true} name="email" type="email" placeholder="Email" aria-label="Email" style={{ width: "100%", padding: "15px 16px", border: "1px solid rgba(17,20,18,0.16)", borderRadius: "6px", background: "#fff", fontFamily: "inherit", fontSize: "15px", color: "#111412", outline: "none" }} style-focus="border-color:#2E5A49;box-shadow:0 0 0 3px rgba(46,90,73,0.14);" />
-                    </div>
-                    <label style={{ display: "flex", gap: "11px", alignItems: "flex-start", fontSize: "12.5px", color: "#77807A", lineHeight: "1.55", cursor: "pointer" }}>
-                      <input required={true} type="checkbox" style={{ marginTop: "1px", width: "17px", height: "17px", accentColor: "#2E5A49", flex: "none" }} />
-                      <span>J'accepte que mes données soient utilisées pour me transmettre cette estimation. Aucune revente.</span>
-                    </label>
-                    <button type="submit" className="me-btn" style={{ cursor: "pointer", width: "100%", padding: "16px", border: "none", borderRadius: "100px", background: "#2E5A49", color: "#fff", fontFamily: "inherit", fontSize: "14px", fontWeight: "600", boxShadow: "0 20px 40px -22px rgba(46,90,73,1)" }} style-hover="background:#3B7059;transform:translateY(-2px);">Recevoir l'estimation détaillée →</button>
-                  </form>
-                </>) : null}
-              </div>
 
               <div data-reveal="" style={{ marginTop: "clamp(44px,5.4vw,72px)", paddingTop: "clamp(36px,4vw,52px)", borderTop: "1px solid rgba(17,20,18,0.14)" }}>
                 <div className="me-g3" style={{ gap: "clamp(20px,2.6vw,40px)" }}>

@@ -1,40 +1,51 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useVals } from '@/components/Site';
 import type { Opt } from '@/components/site-vals';
 
 /**
- * Simulateur de l'accueil, version « un seul écran » (maquette V4 validée
- * par Ergun le 30/11) : les six critères et le prix tiennent ensemble.
- * - Ordinateur : critères à gauche, prix dans un panneau sombre à droite.
- * - Téléphone : prix dans une barre sombre collée en bas de l'écran
- *   (position: sticky) tant que la carte est visible.
- * Le bouton du prix mène au formulaire « estimation » (inchangé, Netlify Forms).
- * Mêmes données et mêmes calculs qu'avant (useVals).
+ * Simulateur de l'accueil, « un seul écran » (V5, 30/11, demandée par Ergun) :
+ * les six critères, le prix ET le formulaire tiennent ensemble dans l'écran,
+ * quand on arrive par le bouton « Estimation en ligne ».
+ * - Ordinateur : critères à gauche, panneau sombre à droite (prix + formulaire).
+ * - Téléphone : critères, puis le panneau sombre juste dessous.
+ * Les explications longues passent dans des pastilles « i » (au toucher).
+ * Le formulaire « estimation » (Netlify Forms) garde exactement ses champs.
  */
 
 const SERIF = "'Cormorant Garamond',serif";
-const VERT = '#2E5A49';
-const ENCRE = '#111412';
-const LABEL = { fontSize: '11px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#77807A' } as const;
+const LABEL = { fontSize: '11px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#5F6862' } as const;
 
 const actif = (o: Opt) => o.style.startsWith('background:#2E5A49');
 
-function allerAuFormulaire() {
-  const form = document.querySelector<HTMLFormElement>('form[name="estimation"]');
-  if (!form) return;
-  form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  window.setTimeout(() => form.querySelector<HTMLInputElement>('input[name="nom"]')?.focus({ preventScroll: true }), 600);
+function Info({ texte }: { texte: string }) {
+  const [ouvert, setOuvert] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!ouvert) return;
+    const fermer = (e: Event) => { if (!ref.current?.contains(e.target as Node)) setOuvert(false); };
+    document.addEventListener('pointerdown', fermer);
+    return () => document.removeEventListener('pointerdown', fermer);
+  }, [ouvert]);
+  return (
+    <span ref={ref} className="me-sim-info-zone">
+      <button type="button" className="me-sim-info" aria-label="Plus d'informations" aria-expanded={ouvert} onClick={() => setOuvert((o) => !o)}>i</button>
+      {ouvert && <span role="tooltip" className="me-sim-bulle">{texte}</span>}
+    </span>
+  );
 }
 
-function Pilules({ titre, options, petit = false, classe }: { titre: string; options: Opt[]; petit?: boolean; classe?: string }) {
+function Pilules({ titre, options, info, classe, petit = false }: { titre: string; options: Opt[]; info?: string; classe?: string; petit?: boolean }) {
   return (
     <div role="group" aria-label={titre} className={classe}>
-      <div style={{ ...LABEL, marginBottom: '9px' }}>{titre}</div>
-      <div style={{ display: 'flex', gap: '6px' }}>
+      <div style={{ ...LABEL, marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        {titre}
+        {info && <Info texte={info} />}
+      </div>
+      <div className="me-sim-pils">
         {options.map((o) => (
-          <button key={o.label} type="button" onClick={o.onClick} aria-pressed={actif(o)} className="me-sim-pil" style={{ flex: 1, minWidth: 0, cursor: 'pointer', padding: petit ? '10px 4px' : '12px 4px', borderRadius: '8px', border: `1px solid ${actif(o) ? VERT : 'rgba(17,20,18,0.16)'}`, background: actif(o) ? VERT : '#fff', color: actif(o) ? '#fff' : '#4E534E', fontFamily: 'inherit', fontSize: petit ? '12.5px' : '13.5px', fontWeight: 600, lineHeight: 1.2 }}>
+          <button key={o.label} type="button" onClick={o.onClick} aria-pressed={actif(o)} className={`me-sim-pil${actif(o) ? ' is-on' : ''}${petit ? ' is-petit' : ''}`}>
             {o.label}
           </button>
         ))}
@@ -43,11 +54,13 @@ function Pilules({ titre, options, petit = false, classe }: { titre: string; opt
   );
 }
 
+const CHAMP = 'me-sim-champ';
+
 export default function SimulateurPrix() {
   const v = useVals();
 
-  // Téléphone : tant que la carte est à l'écran, la barre de prix occupe le bas ;
-  // on masque les boutons WhatsApp et « haut de page » pour qu'ils ne la couvrent pas.
+  // Téléphone : tant que le simulateur est à l'écran, les boutons flottants
+  // (WhatsApp, haut de page) s'effacent pour ne pas couvrir le formulaire.
   useEffect(() => {
     const carte = document.getElementById('estimation');
     if (!carte) return;
@@ -61,38 +74,75 @@ export default function SimulateurPrix() {
       document.documentElement.classList.remove('me-prix-ouvert');
     };
   }, []);
-
   return (
     <div id="estimation" className="me-sim" data-reveal="">
       <div className="me-sim-crit">
-        <div style={{ gridColumn: '1 / -1' }}><Pilules titre="Niveau de livraison" options={v.finOptions ?? []} petit /></div>
-        <div style={{ gridColumn: '1 / -1' }}>
+        <Pilules titre="Niveau de livraison" options={v.finOptions ?? []} classe="me-sim-large" petit
+          info="Clé en main : maison livrée prête à vivre. Prêt à finir : hors d'air, isolation, cloisons et réseaux posés, finitions à votre charge. Hors d'eau / hors d'air : gros œuvre, charpente, couverture et menuiseries extérieures." />
+        <div className="me-sim-large">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
             <label htmlFor="me-surface" style={LABEL}>Surface habitable</label>
-            <span style={{ fontFamily: SERIF, fontSize: '30px', lineHeight: 1, color: ENCRE }}>
-              {v.estSurface} <span style={{ fontSize: '0.55em', color: VERT }}>m²</span>
+            <span style={{ fontFamily: SERIF, fontSize: '32px', lineHeight: 1, color: '#111412' }}>
+              {v.estSurface} <span style={{ fontSize: '0.55em', color: '#2E5A49' }}>m²</span>
             </span>
           </div>
-          <input id="me-surface" className="me-range" type="range" min={80} max={200} step={5} value={v.estSurface} onChange={v.setSurface} aria-label="Surface habitable en mètres carrés" style={{ marginTop: '10px' }} />
+          <input id="me-surface" className="me-range" type="range" min={80} max={200} step={5} value={v.estSurface} onChange={v.setSurface} aria-label="Surface habitable en mètres carrés" style={{ marginTop: '12px' }} />
         </div>
         <Pilules titre="Plain-pied ou étage" options={v.nivOptions ?? []} classe="me-sim-niv" />
         <Pilules titre="Chambres" options={v.chOptions ?? []} classe="me-sim-ch" />
         <Pilules titre="Garage" options={v.garOptions ?? []} classe="me-sim-gar" />
-        <Pilules titre="Vide sanitaire" options={v.vsOptions ?? []} classe="me-sim-vs" />
+        <Pilules titre="Vide sanitaire" options={v.vsOptions ?? []} classe="me-sim-vs"
+          info="Le vide sanitaire isole la maison du sol et facilite le passage des réseaux. Nous le recommandons sur la plupart des terrains de la Plaine de l'Ain." />
       </div>
 
       <div className="me-sim-prix">
-        <div>
-          <div style={{ ...LABEL, color: '#9CC4B2' }}>Votre estimation <span className="me-sim-ind">· indicative</span></div>
-          <div className="me-sim-chiffre" aria-live="polite" style={{ fontFamily: SERIF, fontWeight: 300, lineHeight: 1.05, marginTop: '6px' }}>
-            {v.estLow} – {v.estHigh} €
+        <div className="me-sim-tete">
+          <div style={{ ...LABEL, color: '#9CC4B2', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            Votre estimation
+            <Info texte="Fourchette indicative, hors terrain, frais de notaire, viabilisation, taxe d'aménagement et aménagements extérieurs. Seule une étude personnalisée engage l'entreprise." />
           </div>
-          <div className="me-sim-m2" style={{ fontSize: '13px', color: '#B9C2BD', marginTop: '8px' }}>Soit environ {v.estM2} €/m² · hors terrain</div>
+          <div className="me-sim-chiffre" aria-live="polite" style={{ fontFamily: SERIF, fontWeight: 300, lineHeight: 1.05, marginTop: '6px' }}>
+            {v.estLow} – <span style={{ color: '#CFE0D6' }}>{v.estHigh} €</span>
+          </div>
+          <div style={{ fontSize: '12.5px', color: '#B9C2BD', marginTop: '6px' }}>Soit environ {v.estM2} €/m² · hors terrain</div>
         </div>
-        <button type="button" onClick={allerAuFormulaire} className="me-btn me-sim-btn" style={{ cursor: 'pointer', border: 'none', borderRadius: '100px', background: '#F7F7F4', color: ENCRE, fontFamily: 'inherit', fontWeight: 600, whiteSpace: 'nowrap' }}>
-          <span className="me-sim-long">Recevoir le détail →</span>
-          <span className="me-sim-court">Le détail →</span>
-        </button>
+
+        <ul className="me-sim-recap" aria-label="Votre configuration">
+          <li><span>Livraison</span><b>{v.estFinition}</b></li>
+          <li><span>Surface</span><b>{v.estSurface} m²</b></li>
+          <li><span>Configuration</span><b>{v.estNiveau}</b></li>
+          <li><span>Chambres</span><b>{v.estChambres}</b></li>
+          <li><span>Garage</span><b>{v.estGarage}</b></li>
+          <li><span>Vide sanitaire</span><b>{v.estVs}</b></li>
+        </ul>
+
+        {v.estSent ? (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div style={{ width: '44px', height: '44px', flex: 'none', borderRadius: '50%', background: '#2E5A49', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '20px' }}>✓</div>
+            <div>
+              <div style={{ fontFamily: SERIF, fontSize: '24px', color: '#fff' }}>Demande enregistrée</div>
+              <div style={{ fontSize: '13.5px', color: '#B9C2BD', marginTop: '4px' }}>Chiffrage détaillé sous 48 h ouvrées, poste par poste.</div>
+            </div>
+          </div>
+        ) : null}
+        {v.estNotSent ? (
+          <form onSubmit={v.onEstSubmit} name="estimation" method="POST" data-netlify="true" data-netlify-honeypot="piege" className="me-sim-form">
+            <input type="hidden" name="form-name" value="estimation" />
+            <input type="hidden" name="configuration" value={v.estResume} />
+            <p style={{ display: 'none' }}><label>Ne pas remplir : <input name="piege" /></label></p>
+            <div style={{ fontFamily: SERIF, fontSize: '21px', color: '#fff', lineHeight: 1.15 }}>Recevoir le chiffrage détaillé</div>
+            <input required name="nom" type="text" placeholder="Nom et prénom" aria-label="Nom et prénom" autoComplete="name" className={CHAMP} />
+            <div className="me-sim-g2">
+              <input required name="telephone" type="tel" placeholder="Téléphone" aria-label="Téléphone" autoComplete="tel" className={CHAMP} />
+              <input required name="email" type="email" placeholder="Email" aria-label="Email" autoComplete="email" className={CHAMP} />
+            </div>
+            <label style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '12px', color: '#B9C2BD', lineHeight: 1.45, cursor: 'pointer' }}>
+              <input required type="checkbox" style={{ marginTop: '1px', width: '16px', height: '16px', accentColor: "#C7A66E", flex: 'none' }} />
+              <span>J&apos;accepte que mes données servent à me transmettre cette estimation. Aucune revente.</span>
+            </label>
+            <button type="submit" className="me-btn me-sim-envoi">Recevoir l&apos;estimation détaillée →</button>
+          </form>
+        ) : null}
       </div>
     </div>
   );

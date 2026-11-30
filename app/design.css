@@ -418,23 +418,48 @@ a:hover{color:#111412;}
 .me-porte{aspect-ratio:4/3;}
 @media(max-width:900px){.me-porte{aspect-ratio:3/4;}}
 
-/* Simulateur de l'accueil (components/SimulateurPrix.tsx) : critères + prix dans un seul écran */
-.me-sim{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,26vw,340px);background:#FFFFFF;border:1px solid rgba(17,20,18,.08);border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -60px rgba(17,20,18,.5);}
-.me-sim-crit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 22px;padding:clamp(22px,2.6vw,36px);}
-.me-sim-prix{background:#111412;color:#F7F7F4;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:clamp(24px,2.6vw,36px);}
-.me-sim-chiffre{font-size:clamp(32px,3vw,44px);}
-.me-sim-btn{padding:15px 22px;font-size:14px;}
-.me-sim-court{display:none;}
-.me-sim-pil{transition:background .2s,border-color .2s,color .2s;}
+/* Simulateur de l'accueil (components/SimulateurPrix.tsx) : critères + prix + formulaire dans un seul écran */
+.me-sim{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);min-height:calc(100svh - 150px);border-radius:16px;box-shadow:0 50px 90px -60px rgba(17,20,18,.55);}
+.me-sim-crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:space-between;gap:24px 28px;padding:clamp(26px,3vw,44px);background:#FFFFFF;border:1px solid rgba(17,20,18,.08);border-right:0;border-radius:16px 0 0 16px;}
+.me-sim-large{grid-column:1 / -1;}
+.me-sim-prix{background:#111412;color:#F7F7F4;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:clamp(26px,2.8vw,40px);border-radius:0 16px 16px 0;}
+.me-sim-chiffre{font-size:clamp(34px,3.2vw,48px);}
+.me-sim-pils{display:flex;gap:8px;}
+.me-sim-pil{flex:1;min-width:0;cursor:pointer;padding:17px 6px;border-radius:10px;border:1.5px solid rgba(17,20,18,.16);background:#F5F6F2;color:#2A302C;font-family:inherit;font-size:14.5px;font-weight:600;line-height:1.2;box-shadow:0 1px 0 rgba(17,20,18,.06),inset 0 1px 0 #fff;transition:transform .18s cubic-bezier(.16,.84,.44,1),box-shadow .18s,border-color .18s,background .18s,color .18s;}
+.me-sim-pil.is-petit{font-size:13.5px;}
+.me-sim-pil:hover{border-color:#2E5A49;background:#FFFFFF;transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(46,90,73,.7);}
+.me-sim-pil:active{transform:scale(.96);}
+.me-sim-pil:focus-visible{outline:2px solid #2E5A49;outline-offset:2px;}
+.me-sim-pil.is-on{background:linear-gradient(180deg,#3B7059 0%,#2E5A49 100%);border-color:#24493B;color:#FFFFFF;box-shadow:0 12px 24px -12px rgba(46,90,73,.95),inset 0 1px 0 rgba(255,255,255,.22);}
+.me-sim-pil.is-on:hover{transform:translateY(-1px);}
+.me-sim-info-zone{position:relative;display:inline-flex;}
+.me-sim-info{width:18px;height:18px;padding:0;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font:italic 600 11px/1 Georgia,serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;opacity:.8;}
+.me-sim-info:hover,.me-sim-info[aria-expanded="true"]{opacity:1;}
+.me-sim-bulle{position:absolute;top:calc(100% + 8px);left:-8px;z-index:30;width:max-content;max-width:min(300px,calc(100vw - 56px));padding:12px 14px;border-radius:10px;background:#111412;color:#F1F2EE;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.5;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);}
+.me-sim-vs .me-sim-bulle{left:auto;right:-8px;}
+.me-sim-prix .me-sim-bulle{background:#F7F7F4;color:#111412;}
+.me-sim-recap{list-style:none;margin:0;padding:16px 0;border-top:1px solid rgba(247,247,244,.12);border-bottom:1px solid rgba(247,247,244,.12);display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;font-size:13px;}
+.me-sim-recap li{display:flex;justify-content:space-between;gap:10px;color:rgba(247,247,244,.6);}
+.me-sim-recap b{color:#F7F7F4;font-weight:600;text-align:right;}
+.me-sim-form{display:flex;flex-direction:column;gap:10px;}
+.me-sim-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.me-sim-champ{width:100%;min-width:0;padding:13px 14px;border:1.5px solid transparent;border-radius:9px;background:#F4F1EA;color:#111412;font-family:inherit;font-size:15px;font-weight:500;outline:none;box-shadow:inset 0 1px 2px rgba(17,20,18,.08);transition:border-color .2s,box-shadow .2s,background .2s;}
+.me-sim-champ::placeholder{color:#8A8478;font-weight:400;}
+.me-sim-champ:focus{background:#FFFFFF;border-color:#C7A66E;box-shadow:0 0 0 4px rgba(199,166,110,.28);}
+.me-sim-envoi{cursor:pointer;width:100%;margin-top:4px;padding:16px;border:none;border-radius:100px;background:linear-gradient(180deg,#D4B57E 0%,#C7A66E 100%);color:#111412;font-family:inherit;font-size:14.5px;font-weight:700;box-shadow:0 16px 30px -16px rgba(199,166,110,.85),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s,filter .2s;}
+.me-sim-envoi:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 20px 36px -16px rgba(199,166,110,1),inset 0 1px 0 rgba(255,255,255,.35);}
 @media(max-width:900px){
-  .me-sim{grid-template-columns:minmax(0,1fr);overflow:visible;}
-  .me-sim-crit{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 14px;padding:20px 18px;}
+  .me-sim{grid-template-columns:minmax(0,1fr);min-height:calc(100svh - 112px);}
+  .me-sim-crit{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 12px;padding:18px 16px;border-right:1px solid rgba(17,20,18,.08);border-bottom:0;border-radius:16px 16px 0 0;}
   .me-sim-gar{order:1}.me-sim-ch{order:2}.me-sim-niv{order:3}.me-sim-vs{order:4}
-  .me-sim-prix{position:sticky;bottom:0;z-index:5;flex-direction:row;align-items:center;gap:12px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));border-radius:0 0 14px 14px;box-shadow:0 -12px 26px -18px rgba(0,0,0,.6);}
-  .me-sim-chiffre{font-size:clamp(20px,5.6vw,26px);white-space:nowrap;}
-  .me-sim-m2,.me-sim-ind{display:none;}
-  .me-sim-btn{padding:12px 16px;font-size:13px;}
-  .me-sim-long{display:none;}.me-sim-court{display:inline;}
+  .me-sim-pils{gap:6px;}
+  .me-sim-pil{padding:12px 3px;font-size:13px;border-radius:9px;}
+  .me-sim-pil.is-petit{font-size:12.5px;}
+  .me-sim-prix{padding:18px 16px 20px;gap:14px;border-radius:0 0 16px 16px;justify-content:flex-start;}
+  .me-sim-chiffre{font-size:clamp(26px,7.4vw,32px);white-space:nowrap;}
+  .me-sim-champ{padding:12px 12px;font-size:16px;}
+  .me-sim-envoi{padding:15px;}
+  .me-sim-recap{display:none;}
 }
-/* Pendant que la barre de prix est à l'écran (téléphone), WhatsApp et « haut de page » s'effacent */
+/* Pendant que le simulateur est à l'écran (téléphone), WhatsApp et « haut de page » s'effacent */
 html.me-prix-ouvert .me-wa,html.me-prix-ouvert [data-totop]{opacity:0 !important;pointer-events:none !important;transition:opacity .25s;}
