@@ -500,5 +500,26 @@ html.me-prix-ouvert .me-wa,html.me-prix-ouvert [data-totop]{opacity:0 !important
 .me-burger{display:inline-flex !important;}
 .me-nav-ext{padding:8px 15px;border:1px solid rgba(199,166,110,.85);border-radius:100px;}
 .me-nav-ext:hover{background:rgba(199,166,110,.16);text-decoration:none !important;}
-.me-hdr-tel{display:none;}
-@media(min-width:1180px){.me-hdr-tel{display:inline;}}
+
+/* Téléphone : bouton d'appel rond à côté du menu (mobile uniquement) */
+.me-hdr-tel-mob{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:100px;border:1px solid currentColor;color:inherit;}
+@media(max-width:900px){.me-hdr-tel-mob{display:inline-flex;}}
+/* Menu ☰ : panneau qui glisse depuis la droite (PC), plein écran (téléphone) */
+@keyframes meFondIn{from{opacity:0}to{opacity:1}}
+@keyframes meMenuIn{from{transform:translateX(100%)}to{transform:none}}
+.me-menu-fond{position:fixed;inset:0;z-index:300;background:rgba(11,13,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:meFondIn .3s ease both;}
+.me-menu{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);overflow-y:auto;display:flex;flex-direction:column;padding:22px clamp(24px,3vw,40px) 32px;background:#111412;color:#F7F7F4;border-left:1px solid rgba(199,166,110,.45);box-shadow:-30px 0 60px -20px rgba(0,0,0,.6);animation:meMenuIn .42s cubic-bezier(.16,.84,.44,1) both;}
+.me-menu-haut{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.me-menu-titre{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#C7A66E;}
+.me-menu-x{width:46px;height:46px;border-radius:50%;border:1px solid rgba(247,247,244,.3);background:transparent;color:#F7F7F4;font-size:26px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s;}
+.me-menu-x:hover{background:rgba(247,247,244,.08);border-color:#C7A66E;}
+.me-menu-lien{display:block;padding:14px 0;border-bottom:1px solid rgba(247,247,244,.1);color:#F7F7F4;text-decoration:none;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(26px,6.5vw,34px);line-height:1.15;transition:color .2s,padding-left .25s;}
+.me-menu-lien:hover,.me-menu-lien[aria-current="page"]{color:#D4B57E !important;padding-left:8px;}
+.me-menu-actions{display:grid;gap:10px;margin-top:26px;}
+.me-menu-btn{display:flex;align-items:center;justify-content:center;padding:15px 20px;border-radius:100px;text-decoration:none;font-size:14px;font-weight:600;}
+.me-menu-tel{border:1px solid rgba(199,166,110,.85);color:#F7F7F4;}
+.me-menu-tel:hover{background:rgba(199,166,110,.16);}
+.me-menu-petits{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(247,247,244,.1);}
+.me-menu-petits a{color:rgba(247,247,244,.62);font-size:13.5px;text-decoration:none;}
+.me-menu-petits a:hover{color:#F7F7F4;}
+@media(prefers-reduced-motion:reduce){.me-menu,.me-menu-fond{animation:none;}}

@@ -31,10 +31,11 @@ export default function SiteHeader(v: Vals) {
               <a href="/nos-modeles" aria-current={ici('/nos-modeles')} onClick={goModeles} data-navitem="" className="me-navitem" style={{ textDecoration: "none", color: "rgba(247,247,244,0.86)", fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.13em", textTransform: "uppercase", whiteSpace: "nowrap" }}>Construire</a>
               <a href="/realisations" aria-current={ici('/realisations')} onClick={goRealisations} data-navitem="" className="me-navitem" style={{ textDecoration: "none", color: "rgba(247,247,244,0.86)", fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.13em", textTransform: "uppercase", whiteSpace: "nowrap" }}>Réalisations</a>
               <a href="/renovation-extension" aria-current={ici('/renovation-extension')} onClick={goRenovation} data-navitem="" className="me-navitem me-nav-ext" style={{ textDecoration: "none", color: "rgba(247,247,244,0.86)", fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.13em", textTransform: "uppercase", whiteSpace: "nowrap" }}>Agrandir · Extension</a>
+              <a href="/contact" aria-current={ici('/contact')} onClick={goContact} data-navitem="" className="me-navitem" style={{ textDecoration: "none", color: "rgba(247,247,244,0.86)", fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.13em", textTransform: "uppercase", whiteSpace: "nowrap" }}>Contact</a>
             </nav>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "clamp(12px,1.6vw,22px)" }}>
-              <a href="tel:+33474346643" data-navitem="" className="me-navitem me-hdr-tel" style={{ textDecoration: "none", color: "rgba(247,247,244,0.86)", fontSize: "13px", fontWeight: "700", letterSpacing: "0.06em", whiteSpace: "nowrap" }}>04 74 34 66 43</a>
               <a href="/#estimation" onClick={goEstimation} className="me-btn me-hdr-cta me-cta" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "9px", padding: "13px 24px", borderRadius: "100px", background: "#2E5A49", color: "#fff", fontSize: "11.5px", fontWeight: "700", letterSpacing: "0.11em", textTransform: "uppercase", whiteSpace: "nowrap", flex: "none", boxShadow: "0 10px 22px -14px rgba(46,90,73,.55)" }}>Estimation en ligne</a>
+              <a href="tel:+33474346643" className="me-hdr-tel-mob" aria-label="Appeler le 04 74 34 66 43"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
               <button className="me-burger" onClick={toggleMenu} aria-label="Ouvrir le menu" style={{ display: "none", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", border: "1px solid currentColor", borderRadius: "100px", background: "transparent", color: "inherit", cursor: "pointer" }}>
               <span style={{ display: "block", width: "18px", height: "10px", borderTop: "1.5px solid currentColor", borderBottom: "1.5px solid currentColor" }}></span>
               </button>
@@ -44,22 +45,30 @@ export default function SiteHeader(v: Vals) {
 
         {/* ===================== MOBILE MENU ===================== */}
         {(menuOpen) ? (<>
-          <div onClick={closeMenu} style={{ position: "fixed", inset: "0", zIndex: "200", background: "rgba(11,13,12,0.97)", backdropFilter: "blur(8px)", display: "flex", flexDirection: "column", justifyContent: "center", padding: "40px clamp(28px,8vw,64px)", overflowY: "auto" }}><button onClick={closeMenu} aria-label="Fermer le menu" className="me-fermer" style={{ position: "absolute", top: "clamp(17px,2vw,26px)", right: "clamp(20px,5vw,64px)", width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid rgba(247,247,244,0.5)", borderRadius: "100px", background: "transparent", color: "#F7F7F4", cursor: "pointer" }}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13"></path></svg></button>
-            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              <a href="/nos-modeles" aria-current={ici('/nos-modeles')} onClick={goModeles} style={{ textDecoration: "none", color: "#F7F7F4", fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(30px,9vw,50px)", lineHeight: "1.18", borderBottom: "1px solid rgba(247,247,244,0.12)", padding: "8px 0" }}>Nos modèles</a>
-              <a href="/realisations" aria-current={ici('/realisations')} onClick={goRealisations} style={{ textDecoration: "none", color: "#F7F7F4", fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(30px,9vw,50px)", lineHeight: "1.18", borderBottom: "1px solid rgba(247,247,244,0.12)", padding: "8px 0" }}>Nos réalisations</a>
-              <a href="/renovation-extension" aria-current={ici('/renovation-extension')} onClick={goRenovation} style={{ textDecoration: "none", color: "#F7F7F4", fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(30px,9vw,50px)", lineHeight: "1.18", borderBottom: "1px solid rgba(247,247,244,0.12)", padding: "8px 0" }}>Extension</a>
-              <a href="/entreprise" aria-current={ici('/entreprise')} onClick={goEntreprise} style={{ textDecoration: "none", color: "#F7F7F4", fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(30px,9vw,50px)", lineHeight: "1.18", borderBottom: "1px solid rgba(247,247,244,0.12)", padding: "8px 0" }}>L'entreprise</a>
-              <a href="/#estimation" onClick={goEstimation} style={{ textDecoration: "none", color: "#9CC4B2", fontFamily: "'Cormorant Garamond',serif", fontWeight: "400", fontSize: "clamp(30px,9vw,50px)", lineHeight: "1.18", borderBottom: "1px solid rgba(247,247,244,0.12)", padding: "8px 0" }}>Estimer mon projet</a>
-              <a href="/terrains" aria-current={ici('/terrains')} onClick={goTerrains} style={{ textDecoration: "none", color: "#F7F7F4", fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(30px,9vw,50px)", lineHeight: "1.18", borderBottom: "1px solid rgba(247,247,244,0.12)", padding: "8px 0" }}>Terrains</a>
-              <a href="/contact" aria-current={ici('/contact')} onClick={goContact} style={{ textDecoration: "none", color: "#F7F7F4", fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(30px,9vw,50px)", lineHeight: "1.18", padding: "8px 0" }}>Contact</a>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "34px", paddingTop: "26px", borderTop: "1px solid rgba(247,247,244,0.12)" }}>
-              <a href="/investisseurs" onClick={goInvestisseurs} style={{ textDecoration: "none", color: "rgba(247,247,244,0.62)", fontSize: "14px" }}>Investisseurs</a>
-              <a href="/blog" onClick={goBlog} style={{ textDecoration: "none", color: "rgba(247,247,244,0.62)", fontSize: "14px" }}>Blog</a>
-              <a href="/zone-intervention" onClick={goZone} style={{ textDecoration: "none", color: "rgba(247,247,244,0.62)", fontSize: "14px" }}>Zone d'intervention</a>
-            </div>
-            <a href="tel:+33474346643" style={{ marginTop: "26px", textDecoration: "none", color: "rgba(247,247,244,0.7)", fontSize: "14px", letterSpacing: "0.04em" }}>✆ 04 74 34 66 43 — Meximieux (01)</a>
+          <div className="me-menu-fond" onClick={closeMenu}>
+            <nav className="me-menu" aria-label="Menu principal" onClick={(e) => e.stopPropagation()}>
+              <div className="me-menu-haut">
+                <span className="me-menu-titre">Menu</span>
+                <button onClick={closeMenu} aria-label="Fermer le menu" className="me-menu-x">×</button>
+              </div>
+              <a href="/nos-modeles" aria-current={ici('/nos-modeles')} onClick={goModeles} className="me-menu-lien">Construire · nos modèles</a>
+              <a href="/renovation-extension" aria-current={ici('/renovation-extension')} onClick={goRenovation} className="me-menu-lien">Agrandir · extension</a>
+              <a href="/realisations" aria-current={ici('/realisations')} onClick={goRealisations} className="me-menu-lien">Nos réalisations</a>
+              <a href="/entreprise" aria-current={ici('/entreprise')} onClick={goEntreprise} className="me-menu-lien">L'entreprise</a>
+              {(terrainsInNav) ? (<>
+              <a href="/terrains" aria-current={ici('/terrains')} onClick={goTerrains} className="me-menu-lien">Terrains</a>
+              </>) : null}
+              <a href="/contact" aria-current={ici('/contact')} onClick={goContact} className="me-menu-lien">Contact</a>
+              <div className="me-menu-actions">
+                <a href="/#estimation" onClick={goEstimation} className="me-btn me-cta me-menu-btn">Estimation en ligne</a>
+                <a href="tel:+33474346643" className="me-btn me-menu-btn me-menu-tel">✆ 04 74 34 66 43</a>
+              </div>
+              <div className="me-menu-petits">
+                <a href="/investisseurs" onClick={goInvestisseurs}>Investisseurs</a>
+                <a href="/blog" onClick={goBlog}>Blog</a>
+                <a href="/zone-intervention" onClick={goZone}>Zone d'intervention</a>
+              </div>
+            </nav>
           </div>
         </>) : null}
 

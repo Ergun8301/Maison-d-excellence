@@ -10,13 +10,17 @@ import { useEffect, useState } from 'react';
 
 
 const CSS = `
-.hx-switch{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:6px;padding:6px;border-radius:100px;background:#111412;border:1px solid #C7A66E;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);font:700 13px 'Manrope',system-ui,sans-serif;color:#F7F7F4;}
+.hx-switch{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:250;display:flex;align-items:center;gap:6px;padding:6px;border-radius:100px;background:#111412;border:1px solid #C7A66E;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);font:700 13px 'Manrope',system-ui,sans-serif;color:#F7F7F4;}
 .hx-switch span{min-width:150px;text-align:center;letter-spacing:.04em;}
 .hx-switch button{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(180deg,#D4B57E,#C7A66E);color:#111412;font-size:26px;line-height:1;}
 .hx-switch button:hover{filter:brightness(1.08);}
 /* V1 */
-.hx-carte{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(96px,11vh,130px);z-index:5;display:flex;align-items:center;gap:14px;width:min(360px,40vw);padding:10px 16px 10px 10px;border-radius:16px;text-decoration:none;color:#F7F7F4;background:rgba(17,20,18,.55);border:1px solid rgba(199,166,110,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 24px 50px -20px rgba(0,0,0,.8);transition:transform .3s cubic-bezier(.16,.84,.44,1),border-color .3s,background .3s;}
-.hx-carte:hover{transform:translateY(-4px);border-color:#D4B57E;background:rgba(17,20,18,.7);}
+.hx-carte{position:absolute;color:#F7F7F4;right:clamp(20px,4vw,56px);bottom:clamp(96px,11vh,130px);z-index:5;display:flex;align-items:center;gap:14px;width:min(360px,40vw);padding:10px 16px 10px 10px;border-radius:16px;text-decoration:none;color:#F7F7F4;background:rgba(17,20,18,.55);border:1px solid rgba(199,166,110,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 24px 50px -20px rgba(0,0,0,.8);transition:transform .3s cubic-bezier(.16,.84,.44,1),border-color .3s,background .3s;}
+.hx-carte{font:inherit;text-align:left;cursor:pointer;}
+.hx-carte:hover{transform:translateY(-4px);border-color:#E3C68F;background:rgba(17,20,18,.42);box-shadow:0 26px 54px -20px rgba(0,0,0,.85),0 0 0 4px rgba(199,166,110,.22);}
+.hx-carte:hover .hx-titre,.hx-carte:hover .hx-lien{color:#FFFFFF;}
+.hx-carte img{transition:transform .5s;}
+.hx-carte:hover img{transform:scale(1.06);}
 .hx-carte img{width:92px;height:92px;object-fit:cover;border-radius:10px;flex:none;}
 .hx-carte-txt{display:flex;flex-direction:column;gap:4px;}
 .hx-sur{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#D3B27A;}
@@ -51,7 +55,8 @@ html[data-hero="v2"] .me-hero:has(.hx-panneau:hover) [data-hero-col]{margin-righ
 .hx-bascule{position:absolute;top:clamp(96px,13vh,130px);left:50%;transform:translateX(-50%);z-index:8;display:flex;padding:5px;border-radius:100px;background:rgba(17,20,18,.45);border:1px solid rgba(199,166,110,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
 .hx-bascule button{border:0;cursor:pointer;padding:11px 26px;border-radius:100px;background:transparent;color:#F7F7F4;font:600 13px 'Manrope',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:background .3s,color .3s;}
 .hx-bascule button.on{background:linear-gradient(180deg,#3E7A62,#2E5A49);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);}
-html[data-hero="v3"] .me-hero [data-hero-col]{padding-top:clamp(160px,19vh,200px)!important;}
+html[data-hero="v3"] .me-hero [data-hero-col],html[data-hero="v4"] .me-hero [data-hero-col]{padding-top:clamp(160px,19vh,200px)!important;}
+html[data-hero="v4"] .hx-carte{z-index:7;}
 .hx-ext{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;}
 .hx-ext img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .hx-ext-voile{position:absolute;inset:0;background:rgba(11,13,12,.45);}
@@ -67,10 +72,11 @@ const PHOTO = '/extension/extension-cube-blanc-jardin.webp';
 const LIEN = '/renovation-extension';
 
 const VERSIONS = [
-  { id: '', nom: 'Actuelle (sans)' },
+  { id: 'v4', nom: 'V4 · 2 choix + carte' },
+  { id: 'v3', nom: 'V3 · 2 choix' },
   { id: 'v1', nom: 'V1 · Carte' },
   { id: 'v2', nom: 'V2 · Panneau' },
-  { id: 'v3', nom: 'V3 · 2 choix' },
+  { id: '', nom: 'Actuelle (sans)' },
 ];
 
 /** Préview et poste local seulement : jamais sur le vrai site. */
@@ -137,6 +143,40 @@ function V3() {
   );
 }
 
+
+/** V4 — interrupteur « Construire | Agrandir » + carte qui bascule vers l'autre univers. */
+function V4() {
+  const [ext, setExt] = useState(false);
+  return (
+    <>
+      <div className="hx-bascule" role="tablist" aria-label="Votre projet">
+        <button role="tab" aria-selected={!ext} className={!ext ? 'on' : ''} onClick={() => setExt(false)}>Construire</button>
+        <button role="tab" aria-selected={ext} className={ext ? 'on' : ''} onClick={() => setExt(true)}>Agrandir</button>
+      </div>
+      {ext && (
+        <div className="hx-ext">
+          <img src={PHOTO} alt="" width={1280} height={720} />
+          <span className="hx-ext-voile" />
+          <div className="hx-ext-txt">
+            <div style={{ fontFamily: SERIF, color: '#D3B27A', letterSpacing: '0.34em', fontSize: 'clamp(15px,2vw,24px)' }}>MAISONS D’EXCELLENCE</div>
+            <h2 className="hx-ext-h">Votre maison, agrandie avec <em>Exigence.</em></h2>
+            <p>Extension autour de Meximieux, Bourg-en-Bresse et Ambérieu : une pièce en plus, sans déménager.</p>
+            <a href={LIEN} className="me-btn me-cta hx-ext-btn">Découvrir l’extension</a>
+          </div>
+        </div>
+      )}
+      <button type="button" className="hx-carte" onClick={() => setExt(!ext)} aria-label={ext ? 'Revenir à la construction neuve' : 'Voir l’extension'}>
+        <img src={ext ? '/photos/maison-meximieux-etage-garage.webp' : PHOTO} alt="" width={1280} height={720} />
+        <span className="hx-carte-txt">
+          <span className="hx-sur">{ext ? 'Maison neuve · CCMI' : 'Extension · Meximieux et alentours'}</span>
+          <span className="hx-titre">{ext ? 'Construire votre maison ?' : 'Agrandir votre maison ?'}</span>
+          <span className="hx-lien">{ext ? 'Plans sur-mesure, prix ferme →' : 'Une pièce en plus, sans déménager →'}</span>
+        </span>
+      </button>
+    </>
+  );
+}
+
 export default function HeroExtension() {
   const [v, setV] = useState<string | null>(null);
   const [actif, setActif] = useState(false);
@@ -151,7 +191,7 @@ export default function HeroExtension() {
     if (!estPreview()) return;
     setActif(true);
     const q = new URLSearchParams(window.location.search).get('hero');
-    setV(q ?? 'v1');
+    setV(q ?? 'v4');
   }, []);
   useEffect(() => {
     if (v) document.documentElement.dataset.hero = v;
@@ -161,7 +201,7 @@ export default function HeroExtension() {
   if (!actif) return null;
   const i = Math.max(0, VERSIONS.findIndex((x) => x.id === (v ?? '')));
   const aller = (d: number) => setV(VERSIONS[(i + d + VERSIONS.length) % VERSIONS.length].id || '');
-  const corps = v === 'v1' ? <V1 /> : v === 'v2' ? <V2 /> : v === 'v3' ? <V3 key="v3" /> : null;
+  const corps = v === 'v4' ? <V4 key="v4" /> : v === 'v1' ? <V1 /> : v === 'v2' ? <V2 /> : v === 'v3' ? <V3 key="v3" /> : null;
   return (
     <>
       <style>{CSS}</style>
