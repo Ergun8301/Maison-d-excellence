@@ -60,7 +60,7 @@ function Entete({ clair = false }: { clair?: boolean }) {
 /** V1 — deux grandes photos plein cadre, texte en bas sur voile sombre. */
 function V1({ nav }: { nav: (href: string) => (e: MouseEvent) => void }) {
   return (
-    <section style={{ background: '#F7F7F4', padding: 'clamp(64px,8vw,110px) 0' }}>
+    <section style={{ background: '#F7F7F4', padding: 'clamp(52px,6vw,92px) 0' }}>
       <div style={CONTENEUR}>
         <Entete />
         <div className="me-g2" style={{ gap: 'clamp(14px,1.6vw,22px)' }}>
@@ -85,7 +85,7 @@ function V1({ nav }: { nav: (href: string) => (e: MouseEvent) => void }) {
 /** V2 — bande sombre, deux colonnes éditoriales séparées par un filet, vignette ronde. */
 function V2({ nav }: { nav: (href: string) => (e: MouseEvent) => void }) {
   return (
-    <section style={{ background: '#111412', color: '#F7F7F4', padding: 'clamp(64px,8vw,110px) 0' }}>
+    <section style={{ background: '#111412', color: '#F7F7F4', padding: 'clamp(52px,6vw,92px) 0' }}>
       <div style={CONTENEUR}>
         <Entete clair />
         <div className="me-g2" style={{ gap: 0 }}>
@@ -109,7 +109,7 @@ function V2({ nav }: { nav: (href: string) => (e: MouseEvent) => void }) {
 /** V3 — cartes blanches : photo en haut, trois points cochés, bouton plein. */
 function V3({ nav }: { nav: (href: string) => (e: MouseEvent) => void }) {
   return (
-    <section style={{ background: '#EDEDE7', padding: 'clamp(64px,8vw,110px) 0' }}>
+    <section style={{ background: '#EDEDE7', padding: 'clamp(52px,6vw,92px) 0' }}>
       <div style={{ ...CONTENEUR, maxWidth: '1180px' }}>
         <Entete />
         <div className="me-g2" style={{ gap: 'clamp(16px,2vw,28px)' }}>

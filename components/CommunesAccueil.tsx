@@ -28,7 +28,7 @@ const SECTEURS_RANGES = [...POLES].sort((a, b) => ORDRE.indexOf(a.slug) - ORDRE.
 
 export default function CommunesAccueil() {
   return (
-    <section style={{ background: '#EDEDE7', padding: 'clamp(84px,11vw,140px) 0' }}>
+    <section style={{ background: '#EDEDE7', padding: 'clamp(52px,6vw,92px) 0' }}>
       <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '0 clamp(20px,5vw,64px)' }}>
         <div data-reveal="" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
           <span style={{ width: '42px', height: '1px', background: '#2E5A49' }} />

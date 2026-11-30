@@ -3,6 +3,7 @@
 import type { Vals } from '@/components/site-vals';
 import PortesAccueil from '@/components/PortesAccueil';
 import SimulateurPrix from '@/components/SimulateurPrix';
+import HeroExtension from '@/components/HeroExtension';
 
 /**
  * Accueil — balisage repris tel quel de la maquette Claude Design.
@@ -65,13 +66,14 @@ export default function Accueil(v: Vals) {
               </a>
               <span aria-hidden="true"></span>
             </div>
+            <HeroExtension />
           </section>
 
           {/* Ajout hors maquette : deux portes « Construire / Agrandir » (components/PortesAccueil.tsx). */}
           <PortesAccueil />
 
           {/* PROPOSITION DE VALEUR */}
-          <section id="valeur" style={{ background: "#F7F7F4", padding: "clamp(84px,12vw,160px) 0", scrollMarginTop: "80px" }}>
+          <section id="valeur" style={{ background: "#F7F7F4", padding: "clamp(52px,6vw,92px) 0", scrollMarginTop: "80px" }}>
             <div style={{ maxWidth: "1440px", margin: "0 auto", padding: "0 clamp(20px,5vw,64px)" }}>
               <div className="me-split" style={{ gap: "clamp(40px,6vw,96px)", alignItems: "center" }}>
                 <div>
@@ -101,7 +103,7 @@ export default function Accueil(v: Vals) {
           </section>
 
           {/* SIMULATEUR DE PRIX */}
-          <section style={{ background: "#EDEDE7", padding: "clamp(80px,11vw,150px) 0" }}>
+          <section style={{ background: "#EDEDE7", padding: "clamp(52px,6vw,92px) 0" }}>
             <div style={{ maxWidth: "1440px", margin: "0 auto", padding: "0 clamp(20px,5vw,64px)" }}>
               <div data-reveal="" style={{ display: "inline-flex", alignItems: "center", gap: "12px", marginBottom: "18px" }}><span style={{ width: "42px", height: "1px", background: "#2E5A49" }}></span><span style={{ color: "#2E5A49", fontSize: "11.5px", fontWeight: "600", letterSpacing: "0.22em", textTransform: "uppercase" }}>Estimation en ligne</span></div>
               <div className="me-split" style={{ gap: "clamp(24px,4vw,72px)", alignItems: "start", marginBottom: "clamp(30px,3.8vw,50px)" }}>
@@ -132,12 +134,12 @@ export default function Accueil(v: Vals) {
 
 
           {/* APERÇU RÉALISATIONS */}
-          <section style={{ background: "#F7F7F4", padding: "clamp(84px,12vw,160px) 0" }}>
+          <section style={{ background: "#F7F7F4", padding: "clamp(52px,6vw,92px) 0" }}>
             <div style={{ maxWidth: "1440px", margin: "0 auto", padding: "0 clamp(20px,5vw,64px)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "24px", marginBottom: "clamp(40px,5vw,64px)" }}>
                 <div>
                   <div data-reveal="" style={{ display: "inline-flex", alignItems: "center", gap: "12px", marginBottom: "22px" }}><span style={{ width: "42px", height: "1px", background: "#2E5A49" }}></span><span style={{ color: "#2E5A49", fontSize: "12px", fontWeight: "600", letterSpacing: "0.3em", textTransform: "uppercase" }}>Réalisations</span></div>
-                  <h2 data-reveal="" data-delay="100" style={{ margin: "0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(34px,4.6vw,62px)", lineHeight: "1.04", color: "#111412", maxWidth: "26ch" }}>Des maisons pensées dans le moindre détail.</h2>
+                  <h2 data-reveal="" data-delay="100" style={{ margin: "0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(32px,3.8vw,54px)", lineHeight: "1.04", color: "#111412", maxWidth: "none" }}>Des maisons pensées dans le moindre détail.</h2>
                 </div>
                 <a href="/realisations" onClick={goRealisations} className="me-link" style={{ textDecoration: "none", color: "#111412", fontWeight: "600", fontSize: "14px", display: "inline-flex", alignItems: "center", gap: "9px", borderBottom: "1px solid #2E5A49", paddingBottom: "5px" }} style-hover="gap:15px;color:#2E5A49;">Toute la galerie →</a>
               </div>
@@ -168,7 +170,7 @@ export default function Accueil(v: Vals) {
           </section>
 
           {/* PARCOURS */}
-          <section style={{ background: "#111412", color: "#F7F7F4", padding: "clamp(84px,12vw,160px) 0", position: "relative" }}>
+          <section style={{ background: "#111412", color: "#F7F7F4", padding: "clamp(52px,6vw,92px) 0", position: "relative" }}>
             <div style={{ maxWidth: "1440px", margin: "0 auto", padding: "0 clamp(20px,5vw,64px)" }}>
               <div className="me-tete">
                 <div>
@@ -188,12 +190,12 @@ export default function Accueil(v: Vals) {
           </section>
 
           {/* AVIS GOOGLE */}
-          <section style={{ background: "#F7F7F4", padding: "clamp(84px,12vw,150px) 0" }}>
+          <section style={{ background: "#F7F7F4", padding: "clamp(52px,6vw,92px) 0" }}>
             <div style={{ maxWidth: "1440px", margin: "0 auto", padding: "0 clamp(20px,5vw,64px)" }}>
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "28px", marginBottom: "clamp(36px,5vw,56px)" }}>
                 <div>
                   <div data-reveal="" style={{ display: "inline-flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}><span style={{ width: "42px", height: "1px", background: "#2E5A49" }}></span><span style={{ color: "#2E5A49", fontSize: "12px", fontWeight: "600", letterSpacing: "0.24em", textTransform: "uppercase" }}>Avis vérifiés</span></div>
-                  <h2 data-reveal="" data-delay="100" style={{ margin: "0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(32px,4.6vw,60px)", lineHeight: "1.04", color: "#111412", maxWidth: "26ch" }}>La meilleure note du secteur, et pas par hasard.</h2>
+                  <h2 data-reveal="" data-delay="100" style={{ margin: "0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(32px,3.8vw,54px)", lineHeight: "1.04", color: "#111412", maxWidth: "none" }}>La meilleure note du secteur, et pas par hasard.</h2>
                 </div>
                 <a data-reveal="" data-delay="160" href={avisUrl} target="_blank" rel="noopener noreferrer" className="me-avis-google" aria-label="Voir les avis Google de Maisons d'Excellence" style={{ display: "flex", alignItems: "baseline", gap: "16px", textDecoration: "none", padding: "4px 6px", margin: "-4px -6px", borderRadius: "4px", transition: "background .25s ease" }}>
                   <span style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: "clamp(56px,7vw,86px)", lineHeight: "0.82", color: "#111412" }}>5,0</span>
@@ -228,7 +230,7 @@ export default function Accueil(v: Vals) {
           </section>
 
           {/* GARANTIES */}
-          <section style={{ position: "relative", overflow: "hidden", color: "#F7F7F4", padding: "clamp(90px,13vw,170px) 0" }}>
+          <section style={{ position: "relative", overflow: "hidden", color: "#F7F7F4", padding: "clamp(52px,6vw,92px) 0" }}>
             <div style={{ position: "absolute", inset: "0", overflow: "hidden" }}><img width="1448" height="1086" decoding="async" loading="lazy" data-parallax="0.10" src="/photos/chantier-gros-oeuvre-brique.webp" alt="Chantier de construction de maison individuelle suivi par Maisons d'Excellence" style={{ width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.08)", willChange: "transform" }} /></div>
             <div style={{ position: "absolute", inset: "0", background: "linear-gradient(110deg,rgba(11,13,12,0.94) 0%,rgba(11,13,12,0.80) 50%,rgba(11,13,12,0.55) 100%)" }}></div>
             <div className="me-garanties" style={{ position: "relative", maxWidth: "1440px", margin: "0 auto", padding: "0 clamp(20px,5vw,64px)" }}>
@@ -248,7 +250,7 @@ export default function Accueil(v: Vals) {
           </section>
 
           {/* CTA */}
-          <section style={{ background: "#F7F7F4", padding: "clamp(84px,12vw,150px) 0" }}>
+          <section style={{ background: "#F7F7F4", padding: "clamp(52px,6vw,92px) 0" }}>
             <div style={{ maxWidth: "1040px", margin: "0 auto", padding: "0 clamp(20px,5vw,64px)", textAlign: "center" }}>
               <h2 data-reveal="" style={{ margin: "0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(36px,5.6vw,76px)", lineHeight: "1.02", color: "#111412", textWrap: "balance" }}>Et si l'on parlait de votre future maison ?</h2>
               <p data-reveal="" data-delay="100" style={{ margin: "22px auto 0", color: "#4E534E", fontSize: "clamp(15px,1.4vw,18px)", lineHeight: "1.7", maxWidth: "50ch" }}>Un premier rendez-vous gratuit à notre bureau de Meximieux, pour étudier votre terrain, votre budget et vos envies.</p>

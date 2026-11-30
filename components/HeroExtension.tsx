@@ -1,0 +1,176 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+
+/**
+ * MAQUETTES (30/11, non publiées) : trois façons de mettre l'extension en
+ * avant dès le premier écran de l'accueil, sans prendre le dessus sur la
+ * construction neuve. Choix par l'adresse : /?hero=v1 | v2 | v3.
+ */
+
+
+const CSS = `
+.hx-switch{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:6px;padding:6px;border-radius:100px;background:#111412;border:1px solid #C7A66E;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);font:700 13px 'Manrope',system-ui,sans-serif;color:#F7F7F4;}
+.hx-switch span{min-width:150px;text-align:center;letter-spacing:.04em;}
+.hx-switch button{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(180deg,#D4B57E,#C7A66E);color:#111412;font-size:26px;line-height:1;}
+.hx-switch button:hover{filter:brightness(1.08);}
+/* V1 */
+.hx-carte{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(96px,11vh,130px);z-index:5;display:flex;align-items:center;gap:14px;width:min(360px,40vw);padding:10px 16px 10px 10px;border-radius:16px;text-decoration:none;color:#F7F7F4;background:rgba(17,20,18,.55);border:1px solid rgba(199,166,110,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 24px 50px -20px rgba(0,0,0,.8);transition:transform .3s cubic-bezier(.16,.84,.44,1),border-color .3s,background .3s;}
+.hx-carte:hover{transform:translateY(-4px);border-color:#D4B57E;background:rgba(17,20,18,.7);}
+.hx-carte img{width:92px;height:92px;object-fit:cover;border-radius:10px;flex:none;}
+.hx-carte-txt{display:flex;flex-direction:column;gap:4px;}
+.hx-sur{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#D3B27A;}
+.hx-titre{font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.05;}
+.hx-lien{font-size:13px;color:rgba(247,247,244,.8);}
+@media(max-width:900px){
+  .hx-carte{position:relative;right:auto;bottom:auto;margin:-80px auto 24px;width:calc(100% - 40px);max-width:420px;}
+  .hx-carte img{width:72px;height:72px;}
+  .hx-titre{font-size:22px;}
+}
+/* V2 */
+html[data-hero="v2"] .me-hero [data-hero-col]{margin-left:0!important;margin-right:30%!important;width:70%!important;max-width:none!important;transition:margin .5s cubic-bezier(.16,.84,.44,1),width .5s cubic-bezier(.16,.84,.44,1);}
+html[data-hero="v2"] .me-hero-bar{padding-right:calc(30% + 24px);}
+.hx-panneau{position:absolute;top:0;right:0;bottom:0;width:30%;z-index:4;overflow:hidden;text-decoration:none;color:#F7F7F4;border-left:1px solid rgba(199,166,110,.6);transition:width .55s cubic-bezier(.16,.84,.44,1);}
+.hx-panneau:hover{width:40%;}
+html[data-hero="v2"] .me-hero:has(.hx-panneau:hover) [data-hero-col]{margin-right:40%!important;width:60%!important;}
+.hx-panneau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform .8s;}
+.hx-panneau:hover img{transform:scale(1);}
+.hx-panneau-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,12,.30) 0%,rgba(11,13,12,.62) 45%,rgba(11,13,12,.92) 100%);}
+.hx-panneau-txt{position:absolute;left:clamp(20px,2.4vw,40px);right:clamp(20px,2.4vw,40px);bottom:clamp(110px,14vh,150px);display:flex;flex-direction:column;gap:12px;}
+.hx-titre-grand{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,3.4vw,52px);line-height:1;}
+.hx-p{font-size:14px;line-height:1.6;color:rgba(247,247,244,.82);max-width:36ch;}
+.hx-bouton{align-self:flex-start;margin-top:6px;padding:13px 22px;border-radius:100px;border:1px solid rgba(199,166,110,.9);background:rgba(17,20,18,.4);font-size:13.5px;font-weight:600;}
+@media(max-width:900px){
+  html[data-hero="v2"] .me-hero [data-hero-col]{margin-right:auto!important;width:100%!important;}
+  html[data-hero="v2"] .me-hero-bar{padding-right:clamp(20px,5vw,64px);}
+  .hx-panneau{position:relative;width:100%;height:320px;border-left:0;border-top:1px solid rgba(199,166,110,.6);}
+  .hx-panneau:hover{width:100%;}
+  .hx-panneau-txt{bottom:24px;}
+}
+/* V3 */
+.hx-bascule{position:absolute;top:clamp(96px,13vh,130px);left:50%;transform:translateX(-50%);z-index:8;display:flex;padding:5px;border-radius:100px;background:rgba(17,20,18,.45);border:1px solid rgba(199,166,110,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+.hx-bascule button{border:0;cursor:pointer;padding:11px 26px;border-radius:100px;background:transparent;color:#F7F7F4;font:600 13px 'Manrope',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:background .3s,color .3s;}
+.hx-bascule button.on{background:linear-gradient(180deg,#3E7A62,#2E5A49);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);}
+html[data-hero="v3"] .me-hero [data-hero-col]{padding-top:clamp(160px,19vh,200px)!important;}
+.hx-ext{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;}
+.hx-ext img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.hx-ext-voile{position:absolute;inset:0;background:rgba(11,13,12,.45);}
+.hx-ext-txt{position:relative;max-width:900px;padding:0 24px;margin-top:60px;}
+.hx-ext-h{margin:18px 0 0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,6vw,88px);line-height:1.04;}
+.hx-ext-h em{color:#E8D4A8;}
+.hx-ext-txt p{margin:22px auto 0;max-width:50ch;font-size:16px;color:rgba(247,247,244,.85);}
+.hx-ext-btn{display:inline-flex;margin-top:28px;padding:16px 34px;border-radius:100px;text-decoration:none;font-weight:600;font-size:14px;}
+`;
+
+const SERIF = "'Cormorant Garamond',serif";
+const PHOTO = '/extension/extension-cube-blanc-jardin.webp';
+const LIEN = '/renovation-extension';
+
+const VERSIONS = [
+  { id: '', nom: 'Actuelle (sans)' },
+  { id: 'v1', nom: 'V1 · Carte' },
+  { id: 'v2', nom: 'V2 · Panneau' },
+  { id: 'v3', nom: 'V3 · 2 choix' },
+];
+
+/** Préview et poste local seulement : jamais sur le vrai site. */
+function estPreview() {
+  const h = window.location.hostname;
+  return h.includes('deploy-preview') || h === 'localhost' || h === '127.0.0.1';
+}
+
+/** V1 — carte « Agrandir » posée en bas à droite du premier écran. */
+function V1() {
+  return (
+    <a href={LIEN} className="hx-carte" aria-label="Agrandir votre maison : découvrir l'extension">
+      <img src={PHOTO} alt="" width={1280} height={720} />
+      <span className="hx-carte-txt">
+        <span className="hx-sur">Extension · Meximieux et alentours</span>
+        <span className="hx-titre">Agrandir votre maison ?</span>
+        <span className="hx-lien">Une pièce en plus, sans déménager →</span>
+      </span>
+    </a>
+  );
+}
+
+/** V2 — panneau « Agrandir » à droite (≈ 30 %), qui grandit au survol. */
+function V2() {
+  return (
+    <a href={LIEN} className="hx-panneau" aria-label="Agrandir votre maison : découvrir l'extension">
+      <img src={PHOTO} alt="" width={1280} height={720} />
+      <span className="hx-panneau-voile" />
+      <span className="hx-panneau-txt">
+        <span className="hx-sur">Vous avez déjà une maison ?</span>
+        <span className="hx-titre-grand">Agrandissez-la.</span>
+        <span className="hx-p">Extension brique, béton cellulaire ou bois. Démarches d’urbanisme comprises.</span>
+        <span className="hx-bouton">Découvrir l’extension →</span>
+      </span>
+    </a>
+  );
+}
+
+/** V3 — interrupteur « Construire | Agrandir » qui change le premier écran. */
+function V3() {
+  const [ext, setExt] = useState(false);
+  useEffect(() => {
+    document.documentElement.classList.toggle('hx-mode-ext', ext);
+  }, [ext]);
+  return (
+    <>
+      <div className="hx-bascule" role="tablist" aria-label="Votre projet">
+        <button role="tab" aria-selected={!ext} className={!ext ? 'on' : ''} onClick={() => setExt(false)}>Construire</button>
+        <button role="tab" aria-selected={ext} className={ext ? 'on' : ''} onClick={() => setExt(true)}>Agrandir</button>
+      </div>
+      {ext && (
+        <div className="hx-ext">
+          <img src={PHOTO} alt="" width={1280} height={720} />
+          <span className="hx-ext-voile" />
+          <div className="hx-ext-txt">
+            <div style={{ fontFamily: SERIF, color: '#D3B27A', letterSpacing: '0.34em', fontSize: 'clamp(15px,2vw,24px)' }}>MAISONS D’EXCELLENCE</div>
+            <h2 className="hx-ext-h">Votre maison, agrandie avec <em>Exigence.</em></h2>
+            <p>Extension autour de Meximieux, Bourg-en-Bresse et Ambérieu : une pièce en plus, sans déménager.</p>
+            <a href={LIEN} className="me-btn me-cta hx-ext-btn">Découvrir l’extension</a>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+export default function HeroExtension() {
+  const [v, setV] = useState<string | null>(null);
+  const [actif, setActif] = useState(false);
+  const [enHaut, setEnHaut] = useState(true);
+  useEffect(() => {
+    const maj = () => setEnHaut(window.scrollY < window.innerHeight * 0.7);
+    maj();
+    window.addEventListener('scroll', maj, { passive: true });
+    return () => window.removeEventListener('scroll', maj);
+  }, []);
+  useEffect(() => {
+    if (!estPreview()) return;
+    setActif(true);
+    const q = new URLSearchParams(window.location.search).get('hero');
+    setV(q ?? 'v1');
+  }, []);
+  useEffect(() => {
+    if (v) document.documentElement.dataset.hero = v;
+    else delete document.documentElement.dataset.hero;
+    document.documentElement.classList.remove('hx-mode-ext');
+  }, [v]);
+  if (!actif) return null;
+  const i = Math.max(0, VERSIONS.findIndex((x) => x.id === (v ?? '')));
+  const aller = (d: number) => setV(VERSIONS[(i + d + VERSIONS.length) % VERSIONS.length].id || '');
+  const corps = v === 'v1' ? <V1 /> : v === 'v2' ? <V2 /> : v === 'v3' ? <V3 key="v3" /> : null;
+  return (
+    <>
+      <style>{CSS}</style>
+      {corps}
+      {enHaut && <div className="hx-switch" role="group" aria-label="Choisir la version (préview seulement)">
+        <button type="button" onClick={() => aller(-1)} aria-label="Version précédente">‹</button>
+        <span>{VERSIONS[i].nom}</span>
+        <button type="button" onClick={() => aller(1)} aria-label="Version suivante">›</button>
+      </div>}
+    </>
+  );
+}

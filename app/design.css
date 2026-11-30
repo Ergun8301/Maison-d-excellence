@@ -495,3 +495,10 @@ html.me-prix-ouvert .me-wa,html.me-prix-ouvert [data-totop]{opacity:0 !important
   .me-garanties{grid-template-columns:1fr;}
 }
 @media(max-width:560px){.me-g2x2{grid-template-columns:1fr;}}
+
+/* En-tête allégé (30/11) : Construire · Réalisations · Agrandir, téléphone, estimation, menu ☰ partout */
+.me-burger{display:inline-flex !important;}
+.me-nav-ext{padding:8px 15px;border:1px solid rgba(199,166,110,.85);border-radius:100px;}
+.me-nav-ext:hover{background:rgba(199,166,110,.16);text-decoration:none !important;}
+.me-hdr-tel{display:none;}
+@media(min-width:1180px){.me-hdr-tel{display:inline;}}

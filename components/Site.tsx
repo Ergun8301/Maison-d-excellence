@@ -248,7 +248,13 @@ export default function Site({
     (view: string, e?: MouseEvent) => {
       e?.preventDefault();
       setMenuOpen(false);
-      router.push(ROUTES[view] ?? '/');
+      const cible = ROUTES[view] ?? '/';
+      // Déjà sur la page visée (ex. logo cliqué en bas de l'accueil) : on remonte en haut.
+      if (typeof window !== 'undefined' && window.location.pathname.replace(/\/$/, '') === cible.replace(/\/$/, '')) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      router.push(cible);
     },
     [router]
   );
