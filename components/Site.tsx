@@ -521,11 +521,11 @@ export default function Site({
 
   return (
     <div
+      className="me-site"
       style={{
         fontFamily: "'Manrope',system-ui,sans-serif",
         color: '#111412',
         background: '#F7F7F4',
-        overflowX: 'hidden',
         position: 'relative',
       }}
     >

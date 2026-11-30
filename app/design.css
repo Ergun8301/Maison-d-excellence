@@ -25,6 +25,8 @@ a:hover{color:#111412;}
 .me-split{display:grid;grid-template-columns:1.04fr 0.96fr;}
 .me-cx{display:grid;grid-template-columns:1.02fr 0.98fr;align-items:stretch;}
 .me-lead{display:grid;grid-template-columns:0.82fr 1.7fr;}
+/* clip (et non hidden) : coupe le débord horizontal sans casser position:sticky */
+.me-site{overflow-x:hidden;overflow-x:clip;}
 .me-sticky{position:sticky;top:98px;}
 /* Rangée de fiche terrain : photo et texte côte à côte ; les colonnes se règlent en ligne. */
 .me-rang{display:grid;align-items:center;}
@@ -416,9 +418,23 @@ a:hover{color:#111412;}
 .me-porte{aspect-ratio:4/3;}
 @media(max-width:900px){.me-porte{aspect-ratio:3/4;}}
 
-/* Bandeau de prix du simulateur, téléphone et ordinateur (components/BandeauPrix.tsx). */
-.me-bandeau-prix{position:fixed;left:0;right:0;bottom:0;z-index:128;transform:translateY(115%);transition:transform .35s cubic-bezier(.16,.84,.44,1);}
-.me-bandeau-prix-v2{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));}
-.me-bandeau-prix-on{transform:none;}
-html.me-prix-ouvert .me-wa{bottom:104px !important;}
-html.me-prix-ouvert [data-totop]{bottom:176px !important;}
+/* Simulateur de l'accueil (components/SimulateurPrix.tsx) : critères + prix dans un seul écran */
+.me-sim{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,26vw,340px);background:#FFFFFF;border:1px solid rgba(17,20,18,.08);border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -60px rgba(17,20,18,.5);}
+.me-sim-crit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 22px;padding:clamp(22px,2.6vw,36px);}
+.me-sim-prix{background:#111412;color:#F7F7F4;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:clamp(24px,2.6vw,36px);}
+.me-sim-chiffre{font-size:clamp(32px,3vw,44px);}
+.me-sim-btn{padding:15px 22px;font-size:14px;}
+.me-sim-court{display:none;}
+.me-sim-pil{transition:background .2s,border-color .2s,color .2s;}
+@media(max-width:900px){
+  .me-sim{grid-template-columns:minmax(0,1fr);overflow:visible;}
+  .me-sim-crit{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 14px;padding:20px 18px;}
+  .me-sim-gar{order:1}.me-sim-ch{order:2}.me-sim-niv{order:3}.me-sim-vs{order:4}
+  .me-sim-prix{position:sticky;bottom:0;z-index:5;flex-direction:row;align-items:center;gap:12px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));border-radius:0 0 14px 14px;box-shadow:0 -12px 26px -18px rgba(0,0,0,.6);}
+  .me-sim-chiffre{font-size:clamp(20px,5.6vw,26px);white-space:nowrap;}
+  .me-sim-m2,.me-sim-ind{display:none;}
+  .me-sim-btn{padding:12px 16px;font-size:13px;}
+  .me-sim-long{display:none;}.me-sim-court{display:inline;}
+}
+/* Pendant que la barre de prix est à l'écran (téléphone), WhatsApp et « haut de page » s'effacent */
+html.me-prix-ouvert .me-wa,html.me-prix-ouvert [data-totop]{opacity:0 !important;pointer-events:none !important;transition:opacity .25s;}

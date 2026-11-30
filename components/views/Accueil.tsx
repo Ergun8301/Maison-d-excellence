@@ -1,9 +1,8 @@
 'use client';
 
 import type { Vals } from '@/components/site-vals';
-import { cssToStyle } from '@/lib/css';
 import PortesAccueil from '@/components/PortesAccueil';
-import BandeauPrix from '@/components/BandeauPrix';
+import SimulateurPrix from '@/components/SimulateurPrix';
 
 /**
  * Accueil — balisage repris tel quel de la maquette Claude Design.
@@ -11,7 +10,7 @@ import BandeauPrix from '@/components/BandeauPrix';
  * sont identiques au fichier de référence dans design/.
  */
 export default function Accueil(v: Vals) {
-  const { avis, avisCount, avisUrl, chOptions, estChambres, estFinition, estGarage, estHigh, estLow, estM2, estNiveau, estNotSent, estResume, estSent, estSurface, estVs, finOptions, garOptions, goContact, goEntreprise, goEstimation, goModeles, goRealisations, nivOptions, onEstSubmit, setSurface, vsOptions } = v;
+  const { avis, avisCount, avisUrl, estNotSent, estResume, estSent, goContact, goEntreprise, goEstimation, goModeles, goRealisations, onEstSubmit } = v;
   return (
     <>
       <main data-screen-label="Accueil">
@@ -110,130 +109,37 @@ export default function Accueil(v: Vals) {
                 <p data-reveal="" data-delay="160" style={{ margin: "0", color: "#4E534E", fontSize: "clamp(15px,1.4vw,17.5px)", lineHeight: "1.78", maxWidth: "52ch" }}>Six critères — niveau de livraison, surface, plain-pied ou étage, chambres, garage, vide sanitaire — et vous obtenez une fourchette construite sur nos vrais coûts de chantier dans l'Ain. Pas de formulaire à remplir avant de voir le résultat, pas de rappel commercial imposé.</p>
               </div>
 
-              <div className="me-cx" style={{ gap: "clamp(18px,2.2vw,30px)" }}>
+              <SimulateurPrix />
+              <p className="me-sim-note" style={{ margin: "14px 0 0", fontSize: "12.5px", color: "#8D948E", lineHeight: "1.6" }}>Clé en main : maison livrée prête à vivre. Prêt à finir : hors d'air, isolation, cloisons et réseaux posés, finitions à votre charge. Hors d'eau / hors d'air : gros œuvre, charpente, couverture et menuiseries extérieures. Le vide sanitaire isole la maison du sol ; nous le recommandons sur la plupart des terrains de la Plaine de l'Ain. Prix hors terrain, frais de notaire, viabilisation et taxe d'aménagement ; seule une étude personnalisée engage l'entreprise.</p>
 
-                {/* ① CRITÈRES */}
-                <div id="estimation" data-reveal="" style={{ background: "#FFFFFF", border: "1px solid rgba(17,20,18,0.08)", borderRadius: "12px", padding: "clamp(26px,3.4vw,44px)", boxShadow: "0 40px 80px -60px rgba(17,20,18,0.5)", display: "flex", flexDirection: "column", gap: "clamp(26px,2.9vw,36px)" }}>
-
-                  <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "16px", paddingBottom: "clamp(16px,1.8vw,22px)", borderBottom: "1px solid rgba(17,20,18,0.1)" }}>
-                    <h3 style={{ margin: "0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "400", fontSize: "clamp(22px,2.3vw,30px)", color: "#111412", lineHeight: "1.1" }}>Votre configuration</h3>
-                    <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.18em", textTransform: "uppercase", color: "#8D948E", whiteSpace: "nowrap" }}>6 critères</span>
-                  </div>
-
-                  <div>
-                    <div style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", textTransform: "uppercase", color: "#77807A", marginBottom: "14px" }}>Niveau de livraison</div>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-                      {(finOptions ?? []).map((o, i) => (
-                        <button onClick={o.onClick} className="me-btn" style={{ cursor: "pointer", flex: "1", minWidth: "92px", padding: "14px 8px", borderRadius: "8px", border: "1px solid", fontFamily: "inherit", fontSize: "12.5px", fontWeight: "600", lineHeight: "1.3", ...cssToStyle(o.style) }} key={i}>{o.label}</button>
-                      ))}
-                    </div>
-                    <p style={{ margin: "12px 0 0", fontSize: "12.5px", color: "#8D948E", lineHeight: "1.55" }}>Clé en main : maison livrée prête à vivre. Prêt à finir : hors d'air, isolation, cloisons et réseaux posés, finitions à votre charge. Hors d'eau / hors d'air : gros œuvre, charpente, couverture et menuiseries extérieures uniquement.</p>
-                  </div>
-
-                  <div>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "16px", marginBottom: "16px" }}>
-                      <label htmlFor="me-surface" style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", textTransform: "uppercase", color: "#77807A" }}>Surface habitable</label>
-                      <span style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: "36px", lineHeight: "1", color: "#111412" }}>{estSurface} <span style={{ fontSize: "0.5em", color: "#2E5A49" }}>m²</span></span>
-                    </div>
-                    <input id="me-surface" className="me-range" type="range" min={80} max={200} step={5} value={estSurface} onChange={setSurface} aria-label="Surface habitable en mètres carrés" />
-                    <div style={{ display: "flex", justifyContent: "space-between", marginTop: "10px", fontSize: "11.5px", color: "#8D948E" }}><span>80 m²</span><span>200 m²</span></div>
-                  </div>
-
-                  <div>
-                    <div style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", textTransform: "uppercase", color: "#77807A", marginBottom: "14px" }}>Plain-pied ou étage</div>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-                      {(nivOptions ?? []).map((o, i) => (
-                        <button onClick={o.onClick} className="me-btn" style={{ cursor: "pointer", flex: "1", minWidth: "140px", padding: "15px 18px", borderRadius: "8px", border: "1px solid", fontFamily: "inherit", fontSize: "14px", fontWeight: "600", ...cssToStyle(o.style) }} key={i}>{o.label}</button>
-                      ))}
+                  <div className="me-sim-form" data-reveal="" style={{ maxWidth: "760px", margin: "clamp(22px,2.6vw,34px) auto 0", background: "#FFFFFF", border: "1px solid rgba(17,20,18,0.08)", borderRadius: "12px", padding: "clamp(24px,3vw,38px)", boxShadow: "0 40px 80px -60px rgba(17,20,18,0.5)" }}>
+                {(estSent) ? (<>
+                  <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+                    <div style={{ width: "50px", height: "50px", flex: "none", borderRadius: "50%", background: "#2E5A49", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: "23px" }}>✓</div>
+                    <div>
+                      <h3 style={{ margin: "0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "400", fontSize: "clamp(21px,2.2vw,27px)", color: "#111412", lineHeight: "1.12" }}>Demande enregistrée</h3>
+                      <p style={{ margin: "7px 0 0", color: "#565B56", fontSize: "14px", lineHeight: "1.65" }}>Chiffrage détaillé sous 48 h ouvrées, poste par poste.</p>
                     </div>
                   </div>
-
-                  <div>
-                    <div style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", textTransform: "uppercase", color: "#77807A", marginBottom: "14px" }}>Nombre de chambres</div>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-                      {(chOptions ?? []).map((o, i) => (
-                        <button onClick={o.onClick} className="me-btn" style={{ cursor: "pointer", flex: "1", minWidth: "64px", padding: "15px 10px", borderRadius: "8px", border: "1px solid", fontFamily: "inherit", fontSize: "15px", fontWeight: "600", ...cssToStyle(o.style) }} key={i}>{o.label}</button>
-                      ))}
-                    </div>
+                </>) : null}
+                {(estNotSent) ? (<>
+                  <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "16px" }}>
+                    <h3 style={{ margin: "0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "400", fontSize: "clamp(21px,2.2vw,28px)", color: "#111412", lineHeight: "1.12" }}>Recevoir le détail par mail</h3>
+                    <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.18em", textTransform: "uppercase", color: "#8D948E", whiteSpace: "nowrap" }}>3 champs</span>
                   </div>
-
-                  <div>
-                    <div style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", textTransform: "uppercase", color: "#77807A", marginBottom: "14px" }}>Garage</div>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-                      {(garOptions ?? []).map((o, i) => (
-                        <button onClick={o.onClick} className="me-btn" style={{ cursor: "pointer", flex: "1", minWidth: "100px", padding: "15px 14px", borderRadius: "8px", border: "1px solid", fontFamily: "inherit", fontSize: "14px", fontWeight: "600", ...cssToStyle(o.style) }} key={i}>{o.label}</button>
-                      ))}
+                  <form onSubmit={onEstSubmit} name="estimation" method="POST" data-netlify="true" data-netlify-honeypot="piege" style={{ marginTop: "clamp(18px,2vw,24px)", display: "flex", flexDirection: "column", gap: "12px" }}><input type="hidden" name="form-name" value="estimation" /><input type="hidden" name="configuration" value={estResume} /><p style={{ display: "none" }}><label>Ne pas remplir : <input name="piege" /></label></p>
+                    <input required={true} name="nom" type="text" placeholder="Nom et prénom" aria-label="Nom et prénom" style={{ width: "100%", padding: "15px 16px", border: "1px solid rgba(17,20,18,0.16)", borderRadius: "6px", background: "#fff", fontFamily: "inherit", fontSize: "15px", color: "#111412", outline: "none" }} style-focus="border-color:#2E5A49;box-shadow:0 0 0 3px rgba(46,90,73,0.14);" />
+                    <div className="me-g2" style={{ gap: "12px" }}>
+                      <input required={true} name="telephone" type="tel" placeholder="Téléphone" aria-label="Téléphone" style={{ width: "100%", padding: "15px 16px", border: "1px solid rgba(17,20,18,0.16)", borderRadius: "6px", background: "#fff", fontFamily: "inherit", fontSize: "15px", color: "#111412", outline: "none" }} style-focus="border-color:#2E5A49;box-shadow:0 0 0 3px rgba(46,90,73,0.14);" />
+                      <input required={true} name="email" type="email" placeholder="Email" aria-label="Email" style={{ width: "100%", padding: "15px 16px", border: "1px solid rgba(17,20,18,0.16)", borderRadius: "6px", background: "#fff", fontFamily: "inherit", fontSize: "15px", color: "#111412", outline: "none" }} style-focus="border-color:#2E5A49;box-shadow:0 0 0 3px rgba(46,90,73,0.14);" />
                     </div>
-                  </div>
-
-                  <div>
-                    <div style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.14em", textTransform: "uppercase", color: "#77807A", marginBottom: "14px" }}>Vide sanitaire</div>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-                      {(vsOptions ?? []).map((o, i) => (
-                        <button onClick={o.onClick} className="me-btn" style={{ cursor: "pointer", flex: "1", minWidth: "100px", padding: "15px 14px", borderRadius: "8px", border: "1px solid", fontFamily: "inherit", fontSize: "14px", fontWeight: "600", ...cssToStyle(o.style) }} key={i}>{o.label}</button>
-                      ))}
-                    </div>
-                    <p style={{ margin: "12px 0 0", fontSize: "12.5px", color: "#8D948E", lineHeight: "1.55" }}>Le vide sanitaire isole la maison du sol et facilite le passage des réseaux. Nous le recommandons sur la plupart des terrains de la Plaine de l'Ain.</p>
-                  </div>
-
-                </div>
-
-                {/* ② RÉSULTAT */}
-                <div data-reveal="" data-delay="120" style={{ display: "flex", flexDirection: "column", gap: "clamp(16px,1.9vw,26px)" }}>
-                  <div style={{ flex: "1", background: "#111412", color: "#F7F7F4", borderRadius: "12px", padding: "clamp(28px,3.4vw,44px)", boxShadow: "0 50px 90px -60px rgba(17,20,18,0.9)", display: "flex", flexDirection: "column", gap: "clamp(18px,2vw,26px)" }}>
-                    <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "16px", paddingBottom: "clamp(16px,1.8vw,22px)", borderBottom: "1px solid rgba(247,247,244,0.14)" }}>
-                      <h3 style={{ margin: "0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "400", fontSize: "clamp(22px,2.3vw,30px)", color: "#FFFFFF", lineHeight: "1.1" }}>Votre estimation</h3>
-                      <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.18em", textTransform: "uppercase", color: "#9CC4B2", whiteSpace: "nowrap" }}>Indicative</span>
-                    </div>
-                    <div style={{ flex: "1", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                    <div style={{ fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(15px,1.5vw,19px)", color: "rgba(247,247,244,0.6)", letterSpacing: "0.04em" }}>entre</div>
-                    <div style={{ fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(40px,5.2vw,66px)", lineHeight: "1.02" }}>{estLow} €</div>
-                    <div style={{ margin: "6px 0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(15px,1.5vw,19px)", color: "rgba(247,247,244,0.6)", letterSpacing: "0.04em" }}>et</div>
-                    <div style={{ fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(40px,5.2vw,66px)", lineHeight: "1.02", color: "#CFE0D6" }}>{estHigh} €</div>
-                    </div>
-                    <div style={{ paddingTop: "22px", borderTop: "1px solid rgba(247,247,244,0.14)", display: "flex", flexDirection: "column", gap: "10px", fontSize: "13.5px", color: "rgba(247,247,244,0.72)" }}>
-                      <span style={{ display: "flex", justifyContent: "space-between", gap: "14px" }}><span>Niveau de livraison</span><span style={{ color: "#F7F7F4", fontWeight: "600", textAlign: "right" }}>{estFinition}</span></span>
-                      <span style={{ display: "flex", justifyContent: "space-between", gap: "14px" }}><span>Surface</span><span style={{ color: "#F7F7F4", fontWeight: "600", whiteSpace: "nowrap" }}>{estSurface} m²</span></span>
-                      <span style={{ display: "flex", justifyContent: "space-between", gap: "14px" }}><span>Configuration</span><span style={{ color: "#F7F7F4", fontWeight: "600" }}>{estNiveau}</span></span>
-                      <span style={{ display: "flex", justifyContent: "space-between", gap: "14px" }}><span>Chambres</span><span style={{ color: "#F7F7F4", fontWeight: "600" }}>{estChambres}</span></span>
-                      <span style={{ display: "flex", justifyContent: "space-between", gap: "14px" }}><span>Garage</span><span style={{ color: "#F7F7F4", fontWeight: "600" }}>{estGarage}</span></span>
-                      <span style={{ display: "flex", justifyContent: "space-between", gap: "14px" }}><span>Vide sanitaire</span><span style={{ color: "#F7F7F4", fontWeight: "600" }}>{estVs}</span></span>
-                      <span style={{ display: "flex", justifyContent: "space-between", gap: "14px", paddingTop: "10px", borderTop: "1px solid rgba(247,247,244,0.1)" }}><span>Soit environ</span><span style={{ color: "#9CC4B2", fontWeight: "600" }}>{estM2} € / m²</span></span>
-                    </div>
-                    <p style={{ margin: "0", fontSize: "12px", color: "rgba(247,247,244,0.45)", lineHeight: "1.6" }}>Hors terrain, frais de notaire, viabilisation, taxe d'aménagement et aménagements extérieurs. Seule une étude personnalisée engage l'entreprise.</p>
-                  </div>
-
-                  <div style={{ flex: "none", background: "#FFFFFF", border: "1px solid rgba(17,20,18,0.08)", borderRadius: "12px", padding: "clamp(24px,3vw,38px)", boxShadow: "0 40px 80px -60px rgba(17,20,18,0.5)" }}>
-                    {(estSent) ? (<>
-                      <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-                        <div style={{ width: "50px", height: "50px", flex: "none", borderRadius: "50%", background: "#2E5A49", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: "23px" }}>✓</div>
-                        <div>
-                          <h3 style={{ margin: "0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "400", fontSize: "clamp(21px,2.2vw,27px)", color: "#111412", lineHeight: "1.12" }}>Demande enregistrée</h3>
-                          <p style={{ margin: "7px 0 0", color: "#565B56", fontSize: "14px", lineHeight: "1.65" }}>Chiffrage détaillé sous 48 h ouvrées, poste par poste.</p>
-                        </div>
-                      </div>
-                    </>) : null}
-                    {(estNotSent) ? (<>
-                      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "16px" }}>
-                        <h3 style={{ margin: "0", fontFamily: "'Cormorant Garamond',serif", fontWeight: "400", fontSize: "clamp(21px,2.2vw,28px)", color: "#111412", lineHeight: "1.12" }}>Recevoir le détail par mail</h3>
-                        <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.18em", textTransform: "uppercase", color: "#8D948E", whiteSpace: "nowrap" }}>3 champs</span>
-                      </div>
-                      <form onSubmit={onEstSubmit} name="estimation" method="POST" data-netlify="true" data-netlify-honeypot="piege" style={{ marginTop: "clamp(18px,2vw,24px)", display: "flex", flexDirection: "column", gap: "12px" }}><input type="hidden" name="form-name" value="estimation" /><input type="hidden" name="configuration" value={estResume} /><p style={{ display: "none" }}><label>Ne pas remplir : <input name="piege" /></label></p>
-                        <input required={true} name="nom" type="text" placeholder="Nom et prénom" aria-label="Nom et prénom" style={{ width: "100%", padding: "15px 16px", border: "1px solid rgba(17,20,18,0.16)", borderRadius: "6px", background: "#fff", fontFamily: "inherit", fontSize: "15px", color: "#111412", outline: "none" }} style-focus="border-color:#2E5A49;box-shadow:0 0 0 3px rgba(46,90,73,0.14);" />
-                        <div className="me-g2" style={{ gap: "12px" }}>
-                          <input required={true} name="telephone" type="tel" placeholder="Téléphone" aria-label="Téléphone" style={{ width: "100%", padding: "15px 16px", border: "1px solid rgba(17,20,18,0.16)", borderRadius: "6px", background: "#fff", fontFamily: "inherit", fontSize: "15px", color: "#111412", outline: "none" }} style-focus="border-color:#2E5A49;box-shadow:0 0 0 3px rgba(46,90,73,0.14);" />
-                          <input required={true} name="email" type="email" placeholder="Email" aria-label="Email" style={{ width: "100%", padding: "15px 16px", border: "1px solid rgba(17,20,18,0.16)", borderRadius: "6px", background: "#fff", fontFamily: "inherit", fontSize: "15px", color: "#111412", outline: "none" }} style-focus="border-color:#2E5A49;box-shadow:0 0 0 3px rgba(46,90,73,0.14);" />
-                        </div>
-                        <label style={{ display: "flex", gap: "11px", alignItems: "flex-start", fontSize: "12.5px", color: "#77807A", lineHeight: "1.55", cursor: "pointer" }}>
-                          <input required={true} type="checkbox" style={{ marginTop: "1px", width: "17px", height: "17px", accentColor: "#2E5A49", flex: "none" }} />
-                          <span>J'accepte que mes données soient utilisées pour me transmettre cette estimation. Aucune revente.</span>
-                        </label>
-                        <button type="submit" className="me-btn" style={{ cursor: "pointer", width: "100%", padding: "16px", border: "none", borderRadius: "100px", background: "#2E5A49", color: "#fff", fontFamily: "inherit", fontSize: "14px", fontWeight: "600", boxShadow: "0 20px 40px -22px rgba(46,90,73,1)" }} style-hover="background:#3B7059;transform:translateY(-2px);">Recevoir l'estimation détaillée →</button>
-                      </form>
-                    </>) : null}
-                  </div>
-                </div>
-
+                    <label style={{ display: "flex", gap: "11px", alignItems: "flex-start", fontSize: "12.5px", color: "#77807A", lineHeight: "1.55", cursor: "pointer" }}>
+                      <input required={true} type="checkbox" style={{ marginTop: "1px", width: "17px", height: "17px", accentColor: "#2E5A49", flex: "none" }} />
+                      <span>J'accepte que mes données soient utilisées pour me transmettre cette estimation. Aucune revente.</span>
+                    </label>
+                    <button type="submit" className="me-btn" style={{ cursor: "pointer", width: "100%", padding: "16px", border: "none", borderRadius: "100px", background: "#2E5A49", color: "#fff", fontFamily: "inherit", fontSize: "14px", fontWeight: "600", boxShadow: "0 20px 40px -22px rgba(46,90,73,1)" }} style-hover="background:#3B7059;transform:translateY(-2px);">Recevoir l'estimation détaillée →</button>
+                  </form>
+                </>) : null}
               </div>
 
               <div data-reveal="" style={{ marginTop: "clamp(44px,5.4vw,72px)", paddingTop: "clamp(36px,4vw,52px)", borderTop: "1px solid rgba(17,20,18,0.14)" }}>
@@ -255,8 +161,6 @@ export default function Accueil(v: Vals) {
             </div>
           </section>
 
-          {/* Ajout hors maquette : bandeau de prix sur téléphone (components/BandeauPrix.tsx). */}
-          <BandeauPrix low={v.estLow} high={v.estHigh} />
 
           {/* APERÇU RÉALISATIONS */}
           <section style={{ background: "#F7F7F4", padding: "clamp(84px,12vw,160px) 0" }}>
