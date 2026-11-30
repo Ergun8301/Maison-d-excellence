@@ -36,12 +36,14 @@ export default function CommunesAccueil() {
             Zone d’intervention
           </span>
         </div>
+        <div className="me-tete">
         <h2 data-reveal="" data-delay="80" style={{ margin: 0, fontFamily: "'Cormorant Garamond',serif", fontWeight: 300, fontSize: 'clamp(32px,4.4vw,60px)', lineHeight: 1.04, color: '#111412', maxWidth: '22ch', textWrap: 'balance' }}>
           Nous construisons dans ces communes
         </h2>
-        <p data-reveal="" data-delay="140" style={{ margin: '20px 0 0', maxWidth: '62ch', color: '#4E534E', fontSize: 'clamp(15px,1.4vw,18px)', lineHeight: 1.75 }}>
+        <p data-reveal="" data-delay="140" style={{ margin: 0, maxWidth: '52ch', color: '#4E534E', fontSize: 'clamp(15px,1.4vw,18px)', lineHeight: 1.75 }}>
           Dans un rayon d’environ 30&nbsp;km autour de Bourg-en-Bresse, de Meximieux et d’Ambérieu-en-Bugey. Chaque page dit ce que le terrain de la commune demande avant de construire.
         </p>
+        </div>
 
         <div className="me-g3" style={{ gap: 'clamp(28px,3.4vw,56px)', marginTop: 'clamp(36px,4.6vw,64px)', alignItems: 'start' }}>
           {SECTEURS_RANGES.map((pole, i) => {
