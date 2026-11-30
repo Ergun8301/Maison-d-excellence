@@ -48,9 +48,9 @@ export default function HeroExtension() {
             <span className="hx-lang-badge">Extension</span>
           </span>
           <span className="hx-lang-corps">
-            <span className="hx-lang-txt">Agrandir votre maison ?</span>
+            <span className="hx-lang-txt">Agrandir votre maison&nbsp;?</span>
             <span className="hx-lang-sous">Une pièce en plus, sans déménager. Meximieux et alentours.</span>
-            <span className="hx-lang-fl">Découvrir l’extension <span aria-hidden="true">→</span></span>
+            <span className="hx-lang-fl">Nos extensions <span aria-hidden="true">→</span></span>
           </span>
         </span>
       </a>
