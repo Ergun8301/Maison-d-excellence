@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useVals } from '@/components/Site';
 import type { Opt } from '@/components/site-vals';
 
@@ -20,18 +21,41 @@ const LABEL = { fontSize: '11px', fontWeight: 700, letterSpacing: '0.14em', text
 const actif = (o: Opt) => o.style.startsWith('background:#2E5A49');
 
 function Info({ texte }: { texte: string }) {
-  const [ouvert, setOuvert] = useState(false);
+  const [pos, setPos] = useState<{ top: number; left: number; width: number } | null>(null);
   const ref = useRef<HTMLSpanElement>(null);
+  const bouton = useRef<HTMLButtonElement>(null);
+
+  // La bulle est placée par rapport à l'ÉCRAN (position fixe), sous la pastille,
+  // et ne peut jamais dépasser à gauche ou à droite : sur téléphone elle prend
+  // toute la largeur utile, sur ordinateur elle reste près de la pastille.
+  const ouvrir = () => {
+    const r = bouton.current?.getBoundingClientRect();
+    if (!r) return;
+    const marge = 14;
+    const width = window.innerWidth < 600 ? window.innerWidth - marge * 2 : 320;
+    const left = Math.min(Math.max(marge, r.left + r.width / 2 - width / 2), window.innerWidth - width - marge);
+    setPos({ top: r.bottom + 10, left, width });
+  };
+
   useEffect(() => {
-    if (!ouvert) return;
-    const fermer = (e: Event) => { if (!ref.current?.contains(e.target as Node)) setOuvert(false); };
+    if (!pos) return;
+    const fermer = (e: Event) => { if (!ref.current?.contains(e.target as Node)) setPos(null); };
+    const fermerTout = () => setPos(null);
     document.addEventListener('pointerdown', fermer);
-    return () => document.removeEventListener('pointerdown', fermer);
-  }, [ouvert]);
+    window.addEventListener('scroll', fermerTout, { passive: true });
+    window.addEventListener('resize', fermerTout);
+    return () => {
+      document.removeEventListener('pointerdown', fermer);
+      window.removeEventListener('scroll', fermerTout);
+      window.removeEventListener('resize', fermerTout);
+    };
+  }, [pos]);
+
   return (
     <span ref={ref} className="me-sim-info-zone">
-      <button type="button" className="me-sim-info" aria-label="Plus d'informations" aria-expanded={ouvert} onClick={() => setOuvert((o) => !o)}>i</button>
-      {ouvert && <span role="tooltip" className="me-sim-bulle">{texte}</span>}
+      <button ref={bouton} type="button" className="me-sim-info" aria-label="Plus d'informations" aria-expanded={!!pos} onClick={() => (pos ? setPos(null) : ouvrir())}>i</button>
+      {/* Rendue dans <body> : un parent animé (transform / will-change) fausserait la position fixe. */}
+      {pos && createPortal(<span role="tooltip" className="me-sim-bulle" style={{ top: pos.top, left: pos.left, width: pos.width }}>{texte}</span>, document.body)}
     </span>
   );
 }
@@ -99,12 +123,12 @@ export default function SimulateurPrix() {
         <div className="me-sim-tete">
           <div style={{ ...LABEL, color: '#9CC4B2', display: 'flex', alignItems: 'center', gap: '8px' }}>
             Votre estimation
-            <Info texte="Fourchette indicative, hors terrain, frais de notaire, viabilisation, taxe d'aménagement et aménagements extérieurs. Seule une étude personnalisée engage l'entreprise." />
+            <Info texte="Prix TTC (TVA 20 % comprise), comme tous les prix de construction annoncés aux particuliers. Fourchette indicative, hors terrain, frais de notaire, viabilisation, taxe d'aménagement et aménagements extérieurs. Seule une étude personnalisée engage l'entreprise." />
           </div>
           <div className="me-sim-chiffre" aria-live="polite" style={{ fontFamily: SERIF, fontWeight: 300, lineHeight: 1.05, marginTop: '6px' }}>
-            {v.estLow} – <span style={{ color: '#CFE0D6' }}>{v.estHigh} €</span>
+            {v.estLow} – <span style={{ color: '#CFE0D6' }}>{v.estHigh} €</span> <span className="me-sim-ttc">TTC</span>
           </div>
-          <div style={{ fontSize: '12.5px', color: '#B9C2BD', marginTop: '6px' }}>Soit environ {v.estM2} €/m² · hors terrain</div>
+          <div style={{ fontSize: '12.5px', color: '#B9C2BD', marginTop: '6px' }}>Soit environ {v.estM2} €/m² TTC · hors terrain</div>
         </div>
 
         <ul className="me-sim-recap" aria-label="Votre configuration">
