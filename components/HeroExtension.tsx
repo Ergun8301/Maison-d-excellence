@@ -25,7 +25,10 @@ const CSS = `
 .hx-lang:hover .hx-lang-img img{transform:scale(1.07);}
 @media(prefers-reduced-motion:reduce){.hx-lang{animation:none}.hx-lang-img::after{display:none}}
 @media(max-width:900px){
-  .hx-lang{position:relative;right:auto;top:auto;transform:none;margin:-84px auto 22px;width:calc(100% - 40px);max-width:420px;}
+  .me-hero>[data-hero-col]{order:1;flex:none !important;padding-bottom:0 !important;}
+  .me-hero>.hx-lang{order:2;}
+  .me-hero>.me-hero-bar{order:3;margin-top:auto;padding-top:22px;}
+  .hx-lang{position:relative;right:auto;top:auto;transform:none;margin:16px auto 0;width:calc(100% - 40px);max-width:420px;}
   .hx-lang:hover{transform:none;}
   .hx-lang-in{flex-direction:row;align-items:stretch;}
   .hx-lang-img{width:118px;height:auto;flex:none;}

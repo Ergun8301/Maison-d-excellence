@@ -502,6 +502,8 @@ html.me-prix-ouvert .me-wa,html.me-prix-ouvert [data-totop]{opacity:0 !important
 .me-nav-ext:hover{background:rgba(199,166,110,.16);text-decoration:none !important;}
 
 /* Téléphone : bouton d'appel rond à côté du menu (mobile uniquement) */
+@media(max-width:380px){.me-hdr-mark{font-size:15px !important;letter-spacing:.04em !important;}}
+.me-hdr-tel-mob:hover,.me-hdr-tel-mob:focus{color:inherit;}
 .me-hdr-tel-mob{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:100px;border:1px solid currentColor;color:inherit;}
 @media(max-width:900px){.me-hdr-tel-mob{display:inline-flex;}}
 /* Menu ☰ : panneau qui glisse depuis la droite (PC), plein écran (téléphone) */
