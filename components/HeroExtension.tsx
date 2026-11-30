@@ -10,6 +10,19 @@ import { useEffect, useState } from 'react';
 
 
 const CSS = `
+/* V5 — languette verticale bord droit */
+.hx-lang{position:absolute;right:clamp(16px,2vw,28px);top:50%;transform:translateY(-50%);z-index:7;width:60px;padding:8px 8px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;border-radius:100px;border:1px solid rgba(199,166,110,.85);background:rgba(17,20,18,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F7F7F4;cursor:pointer;font:inherit;box-shadow:0 20px 44px -18px rgba(0,0,0,.85);transition:background .3s,border-color .3s,box-shadow .3s,transform .3s;}
+.hx-lang img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(199,166,110,.9);}
+.hx-lang-txt{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;}
+.hx-lang-fl{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#D4B57E,#C7A66E);color:#111412;font-size:15px;font-weight:700;}
+.hx-lang:hover{background:rgba(17,20,18,.35);border-color:#E3C68F;box-shadow:0 24px 50px -18px rgba(0,0,0,.9),0 0 0 4px rgba(199,166,110,.2);transform:translateY(-50%) translateX(-3px);}
+@media(max-width:900px){
+  html[data-hero="v5"] .me-hero [data-hero-col]{padding-left:54px!important;padding-right:54px!important;}
+  .hx-lang{right:8px;width:42px;padding:5px 5px 10px;gap:9px;top:50%;}
+  .hx-lang img{width:30px;height:30px;}
+  .hx-lang-txt{font-size:10px;letter-spacing:.16em;}
+  .hx-lang-fl{width:24px;height:24px;font-size:12px;}
+}
 .hx-switch{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:250;display:flex;align-items:center;gap:6px;padding:6px;border-radius:100px;background:#111412;border:1px solid #C7A66E;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);font:700 13px 'Manrope',system-ui,sans-serif;color:#F7F7F4;}
 .hx-switch span{min-width:150px;text-align:center;letter-spacing:.04em;}
 .hx-switch button{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(180deg,#D4B57E,#C7A66E);color:#111412;font-size:26px;line-height:1;}
@@ -72,6 +85,7 @@ const PHOTO = '/extension/extension-cube-blanc-jardin.webp';
 const LIEN = '/renovation-extension';
 
 const VERSIONS = [
+  { id: 'v5', nom: 'V5 · Languette' },
   { id: 'v4', nom: 'V4 · 2 choix + carte' },
   { id: 'v3', nom: 'V3 · 2 choix' },
   { id: 'v1', nom: 'V1 · Carte' },
@@ -144,6 +158,32 @@ function V3() {
 }
 
 
+/** V5 — languette verticale sur le bord droit (alignée sur WhatsApp), qui bascule le premier écran. */
+function V5() {
+  const [ext, setExt] = useState(false);
+  return (
+    <>
+      {ext && (
+        <div className="hx-ext">
+          <img src={PHOTO} alt="" width={1280} height={720} />
+          <span className="hx-ext-voile" />
+          <div className="hx-ext-txt">
+            <div style={{ fontFamily: SERIF, color: '#D3B27A', letterSpacing: '0.34em', fontSize: 'clamp(15px,2vw,24px)' }}>MAISONS D’EXCELLENCE</div>
+            <h2 className="hx-ext-h">Votre maison, agrandie avec <em>Exigence.</em></h2>
+            <p>Extension autour de Meximieux, Bourg-en-Bresse et Ambérieu : une pièce en plus, sans déménager.</p>
+            <a href={LIEN} className="me-btn me-cta hx-ext-btn">Découvrir l’extension</a>
+          </div>
+        </div>
+      )}
+      <button type="button" className="hx-lang" onClick={() => setExt(!ext)} aria-label={ext ? 'Revenir à la construction neuve' : 'Voir l’extension'}>
+        <img src={ext ? '/photos/maison-meximieux-etage-garage.webp' : PHOTO} alt="" width={1280} height={720} />
+        <span className="hx-lang-txt">{ext ? 'Maison neuve' : 'Agrandir votre maison'}</span>
+        <span className="hx-lang-fl" aria-hidden="true">{ext ? '←' : '→'}</span>
+      </button>
+    </>
+  );
+}
+
 /** V4 — interrupteur « Construire | Agrandir » + carte qui bascule vers l'autre univers. */
 function V4() {
   const [ext, setExt] = useState(false);
@@ -191,7 +231,7 @@ export default function HeroExtension() {
     if (!estPreview()) return;
     setActif(true);
     const q = new URLSearchParams(window.location.search).get('hero');
-    setV(q ?? 'v4');
+    setV(q ?? 'v5');
   }, []);
   useEffect(() => {
     if (v) document.documentElement.dataset.hero = v;
@@ -201,7 +241,7 @@ export default function HeroExtension() {
   if (!actif) return null;
   const i = Math.max(0, VERSIONS.findIndex((x) => x.id === (v ?? '')));
   const aller = (d: number) => setV(VERSIONS[(i + d + VERSIONS.length) % VERSIONS.length].id || '');
-  const corps = v === 'v4' ? <V4 key="v4" /> : v === 'v1' ? <V1 /> : v === 'v2' ? <V2 /> : v === 'v3' ? <V3 key="v3" /> : null;
+  const corps = v === 'v5' ? <V5 key="v5" /> : v === 'v4' ? <V4 key="v4" /> : v === 'v1' ? <V1 /> : v === 'v2' ? <V2 /> : v === 'v3' ? <V3 key="v3" /> : null;
   return (
     <>
       <style>{CSS}</style>
