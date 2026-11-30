@@ -208,6 +208,14 @@ export default function Site({
   const [formNature, setFormNature] = useState('Construction neuve');
   const [formMessage, setFormMessage] = useState('');
 
+  // Rechargement : le navigateur rouvrait la page au milieu du premier écran
+  // (révélations et parallaxe pas encore en place → bande vide sous la photo).
+  // Sans ancre dans l'adresse, on repart toujours du haut.
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!window.location.hash) window.scrollTo(0, 0);
+  }, []);
+
   // Effets de la maquette : barre au scroll, révélations, parallaxe, cartes.
   useEffect(() => {
     const rt = new SiteRuntime(page);
