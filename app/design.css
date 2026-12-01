@@ -25,6 +25,8 @@ a:hover{color:#111412;}
 .me-split{display:grid;grid-template-columns:1.04fr 0.96fr;}
 .me-cx{display:grid;grid-template-columns:1.02fr 0.98fr;align-items:stretch;}
 .me-lead{display:grid;grid-template-columns:0.82fr 1.7fr;}
+/* clip (et non hidden) : coupe le débord horizontal sans casser position:sticky */
+.me-site{overflow-x:hidden;overflow-x:clip;}
 .me-sticky{position:sticky;top:98px;}
 /* Rangée de fiche terrain : photo et texte côte à côte ; les colonnes se règlent en ligne. */
 .me-rang{display:grid;align-items:center;}
@@ -415,3 +417,115 @@ a:hover{color:#111412;}
    carte plus haute sur tablette et téléphone pour que la photo reste visible au-dessus du texte. */
 .me-porte{aspect-ratio:4/3;}
 @media(max-width:900px){.me-porte{aspect-ratio:3/4;}}
+
+/* Simulateur de l'accueil (components/SimulateurPrix.tsx) : critères + prix + formulaire dans un seul écran */
+.me-sim{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);min-height:min(calc(100svh - 40px),880px);scroll-margin-top:16px;border-radius:16px;box-shadow:0 50px 90px -60px rgba(17,20,18,.55);}
+.me-sim-crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:space-between;gap:24px 28px;padding:clamp(26px,3vw,44px);background:#FFFFFF;border:1px solid rgba(17,20,18,.08);border-right:0;border-radius:16px 0 0 16px;}
+.me-sim-large{grid-column:1 / -1;}
+.me-sim-prix{background:#111412;color:#F7F7F4;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:clamp(26px,2.8vw,40px);border-radius:0 16px 16px 0;}
+.me-sim-chiffre{font-size:clamp(34px,3.2vw,48px);}
+.me-sim-pils{display:flex;gap:8px;}
+.me-sim-pil{flex:1;min-width:0;cursor:pointer;padding:17px 6px;border-radius:10px;border:1.5px solid rgba(17,20,18,.16);background:#F5F6F2;color:#2A302C;font-family:inherit;font-size:14.5px;font-weight:600;line-height:1.2;box-shadow:0 1px 0 rgba(17,20,18,.06),inset 0 1px 0 #fff;transition:transform .18s cubic-bezier(.16,.84,.44,1),box-shadow .18s,border-color .18s,background .18s,color .18s;}
+.me-sim-pil.is-petit{font-size:13.5px;}
+.me-sim-pil:hover{border-color:#2E5A49;background:#FFFFFF;transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(46,90,73,.7);}
+.me-sim-pil:active{transform:scale(.96);}
+.me-sim-pil:focus-visible{outline:2px solid #2E5A49;outline-offset:2px;}
+.me-sim-pil.is-on{background:linear-gradient(180deg,#3B7059 0%,#2E5A49 100%);border-color:#24493B;color:#FFFFFF;box-shadow:0 12px 24px -12px rgba(46,90,73,.95),inset 0 1px 0 rgba(255,255,255,.22);}
+.me-sim-pil.is-on:hover{transform:translateY(-1px);}
+.me-sim-info-zone{position:relative;display:inline-flex;}
+.me-sim-info{width:18px;height:18px;padding:0;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font:italic 600 11px/1 Georgia,serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;opacity:.8;}
+.me-sim-info:hover,.me-sim-info[aria-expanded="true"]{opacity:1;}
+.me-sim-bulle{position:fixed;z-index:300;font-family:'Manrope',system-ui,sans-serif;padding:14px 16px;border-radius:12px;background:#FBFAF6;color:#111412;border:1px solid rgba(199,166,110,.55);font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.55;box-shadow:0 24px 50px -14px rgba(0,0,0,.55),0 0 0 4px rgba(17,20,18,.06);}
+.me-sim-ttc{font-family:'Manrope',system-ui,sans-serif;font-size:.32em;font-weight:700;letter-spacing:.12em;color:#C7A66E;vertical-align:middle;}
+.me-sim-recap{list-style:none;margin:0;padding:16px 0;border-top:1px solid rgba(247,247,244,.12);border-bottom:1px solid rgba(247,247,244,.12);display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;font-size:13px;}
+.me-sim-recap li{display:flex;justify-content:space-between;gap:10px;color:rgba(247,247,244,.6);}
+.me-sim-recap b{color:#F7F7F4;font-weight:600;text-align:right;}
+.me-sim-form{display:flex;flex-direction:column;gap:10px;}
+.me-sim-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.me-sim-champ{width:100%;min-width:0;padding:13px 14px;border:1.5px solid transparent;border-radius:9px;background:#F4F1EA;color:#111412;font-family:inherit;font-size:15px;font-weight:500;outline:none;box-shadow:inset 0 1px 2px rgba(17,20,18,.08);transition:border-color .2s,box-shadow .2s,background .2s;}
+.me-sim-champ::placeholder{color:#8A8478;font-weight:400;}
+.me-sim-champ:focus{background:#FFFFFF;border-color:#C7A66E;box-shadow:0 0 0 4px rgba(199,166,110,.28);}
+.me-sim-envoi{cursor:pointer;width:100%;margin-top:4px;padding:16px;border:none;border-radius:100px;background:linear-gradient(180deg,#D4B57E 0%,#C7A66E 100%);color:#111412;font-family:inherit;font-size:14.5px;font-weight:700;box-shadow:0 16px 30px -16px rgba(199,166,110,.85),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s,filter .2s;}
+.me-sim-envoi:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 20px 36px -16px rgba(199,166,110,1),inset 0 1px 0 rgba(255,255,255,.35);}
+@media(max-width:900px){
+  .me-sim{grid-template-columns:minmax(0,1fr);min-height:0;scroll-margin-top:12px;}
+  .me-sim-crit{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 12px;padding:18px 16px;border-right:1px solid rgba(17,20,18,.08);border-bottom:0;border-radius:16px 16px 0 0;}
+  .me-sim-gar{order:1}.me-sim-ch{order:2}.me-sim-niv{order:3}.me-sim-vs{order:4}
+  .me-sim-pils{gap:6px;}
+  .me-sim-pil{padding:12px 3px;font-size:13px;border-radius:9px;}
+  .me-sim-pil.is-petit{font-size:12.5px;}
+  .me-sim-prix{padding:18px 16px 20px;gap:14px;border-radius:0 0 16px 16px;justify-content:flex-start;}
+  .me-sim-chiffre{font-size:clamp(26px,7.4vw,32px);white-space:nowrap;}
+  .me-sim-champ{padding:12px 12px;font-size:16px;}
+  .me-sim-envoi{padding:15px;}
+  .me-sim-recap{display:none;}
+  .me-sim-titre-form{display:none;}
+}
+/* Téléphones peu hauts (Android 360×780, iPhone mini…) : on resserre pour garder le bouton d'envoi dans l'écran */
+@media(max-width:900px) and (max-height:820px){
+  .me-sim-crit{gap:10px 10px;padding:12px 14px 14px;}
+  .me-sim-pil{padding:9px 3px;}
+  .me-sim-prix{padding:14px 14px 16px;gap:10px;}
+  .me-sim-form{gap:8px;}
+  .me-sim-champ{padding:10px 12px;}
+  .me-sim-envoi{padding:13px;}
+  .me-sim-chiffre{font-size:26px;}
+}
+/* Pendant que le simulateur est à l'écran (téléphone), WhatsApp et « haut de page » s'effacent */
+html.me-prix-ouvert .me-wa,html.me-prix-ouvert [data-totop]{opacity:0 !important;pointer-events:none !important;transition:opacity .25s;}
+
+/* Boutons d'action en relief (accueil, en-tête) — 30/11 */
+.me-cta{position:relative;overflow:hidden;background:linear-gradient(180deg,#3E7A62 0%,#2E5A49 55%,#254a3c 100%)!important;border:1px solid #1F3F33!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.18),0 14px 30px -14px rgba(46,90,73,.95)!important;transition:transform .25s cubic-bezier(.16,.84,.44,1),box-shadow .25s,filter .25s!important;}
+.me-cta::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.30),transparent);transform:skewX(-20deg);transition:left .75s ease;pointer-events:none;}
+.me-cta:hover{transform:translateY(-3px);filter:brightness(1.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.18),0 22px 40px -16px rgba(46,90,73,1),0 0 0 4px rgba(46,90,73,.16)!important;}
+.me-cta:hover::after{left:125%;}
+.me-cta:active{transform:translateY(0) scale(.98);}
+.me-cta-verre{background:rgba(17,20,18,.38)!important;border:1px solid rgba(199,166,110,.85)!important;color:#F7F7F4!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 30px -16px rgba(0,0,0,.85)!important;transition:transform .25s cubic-bezier(.16,.84,.44,1),box-shadow .25s,background .25s,border-color .25s!important;}
+.me-cta-verre:hover{background:rgba(199,166,110,.24)!important;border-color:#D4B57E!important;transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 38px -16px rgba(0,0,0,.9),0 0 0 4px rgba(199,166,110,.16)!important;}
+.me-cta-verre:active{transform:translateY(0) scale(.98);}
+@media(prefers-reduced-motion:reduce){.me-cta,.me-cta-verre{transition:none!important}.me-cta::after{display:none}}
+/* Titres de section : titre à gauche, complément à droite, sur une ligne (ordinateur) */
+.me-tete{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px clamp(32px,5vw,80px);}
+.me-tete > p{max-width:52ch;}
+/* Garanties : texte à gauche, 4 garanties en 2×2 à droite */
+.me-garanties{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;}
+.me-g2x2{display:grid;grid-template-columns:1fr 1fr;}
+@media(max-width:900px){
+  .me-tete{grid-template-columns:1fr;align-items:start;}
+  .me-garanties{grid-template-columns:1fr;}
+}
+@media(max-width:560px){.me-g2x2{grid-template-columns:1fr;}}
+
+/* En-tête allégé (30/11) : Construire · Réalisations · Agrandir, téléphone, estimation, menu ☰ partout */
+.me-burger{display:inline-flex !important;}
+.me-nav-ext{padding:8px 15px;border:1px solid rgba(199,166,110,.85);border-radius:100px;}
+.me-nav-ext:hover{background:rgba(199,166,110,.16);text-decoration:none !important;}
+
+/* Téléphone : bouton d'appel rond à côté du menu (mobile uniquement) */
+@media(max-width:380px){.me-hdr-mark{font-size:15px !important;letter-spacing:.04em !important;}}
+.me-hdr-tel-mob:hover,.me-hdr-tel-mob:focus{color:inherit;}
+.me-hdr-tel-mob{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:100px;border:1px solid currentColor;color:inherit;}
+@media(max-width:900px){.me-hdr-tel-mob{display:inline-flex;}}
+/* Menu ☰ : panneau qui glisse depuis la droite (PC), plein écran (téléphone) */
+@keyframes meFondIn{from{opacity:0}to{opacity:1}}
+@keyframes meMenuIn{from{transform:translateX(100%)}to{transform:none}}
+.me-menu-fond{position:fixed;inset:0;z-index:300;background:rgba(11,13,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:meFondIn .3s ease both;}
+.me-menu{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);overflow-y:auto;display:flex;flex-direction:column;padding:22px clamp(24px,3vw,40px) 32px;background:#111412;color:#F7F7F4;border-left:1px solid rgba(199,166,110,.45);box-shadow:-30px 0 60px -20px rgba(0,0,0,.6);animation:meMenuIn .42s cubic-bezier(.16,.84,.44,1) both;}
+.me-menu-haut{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.me-menu-titre{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#C7A66E;}
+.me-menu-x{width:46px;height:46px;border-radius:50%;border:1px solid rgba(247,247,244,.3);background:transparent;color:#F7F7F4;font-size:26px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s;}
+.me-menu-x:hover{background:rgba(247,247,244,.08);border-color:#C7A66E;}
+.me-menu-lien{display:block;padding:14px 0;border-bottom:1px solid rgba(247,247,244,.1);color:#F7F7F4;text-decoration:none;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(26px,6.5vw,34px);line-height:1.15;transition:color .2s,padding-left .25s;}
+.me-menu-lien:hover,.me-menu-lien[aria-current="page"]{color:#D4B57E !important;padding-left:8px;}
+.me-menu-actions{display:grid;gap:10px;margin-top:26px;}
+.me-menu-btn{display:flex;align-items:center;justify-content:center;padding:15px 20px;border-radius:100px;text-decoration:none;font-size:14px;font-weight:600;}
+.me-menu-tel{border:1px solid rgba(199,166,110,.85);color:#F7F7F4;}
+.me-menu-tel:hover{background:rgba(199,166,110,.16);}
+.me-menu-petits{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(247,247,244,.1);}
+.me-menu-petits a{color:rgba(247,247,244,.62);font-size:13.5px;text-decoration:none;}
+.me-menu-petits a:hover{color:#F7F7F4;}
+@media(prefers-reduced-motion:reduce){.me-menu,.me-menu-fond{animation:none;}}
+
+/* Téléphone : bouton extension sous les boutons du haut (la carte est masquée) */
+.me-hero-ext-mob{display:none;}
+@media(max-width:900px){.me-hero-ext-mob{display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;height:54px;padding:0 26px;border-radius:100px;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.02em;color:#111412 !important;background:linear-gradient(180deg,#F3E2BC,#D3B27A);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 24px -10px rgba(0,0,0,.6);}}

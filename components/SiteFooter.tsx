@@ -16,7 +16,7 @@ export default function SiteFooter(v: Vals) {
           <div style={{ maxWidth: "1440px", margin: "0 auto", padding: "0 clamp(20px,5vw,64px)" }}>
             <div className="me-split" style={{ gap: "clamp(40px,6vw,90px)", paddingBottom: "clamp(48px,6vw,72px)", borderBottom: "1px solid rgba(247,247,244,0.1)" }}>
               <div>
-                <div style={{ fontFamily: "'Cormorant Garamond',serif", fontWeight: "500", fontSize: "26px", letterSpacing: "0.04em", color: "#F7F7F4" }}>MAISONS D'EXCELLENCE</div>
+                <a href="/" onClick={goAccueil} aria-label="Retour en haut de l'accueil" style={{ display: "block", textDecoration: "none", fontFamily: "'Cormorant Garamond',serif", fontWeight: "500", fontSize: "26px", letterSpacing: "0.04em", color: "#F7F7F4" }}>MAISONS D'EXCELLENCE</a>
                 <div style={{ fontSize: "9px", fontWeight: "600", letterSpacing: "0.36em", color: "#2E5A49", marginTop: "6px" }}>CONSTRUCTEUR DE MAISONS INDIVIDUELLES · AIN</div>
                 <p style={{ margin: "22px 0 0", fontSize: "14px", lineHeight: "1.75", maxWidth: "46ch", color: "rgba(247,247,244,0.6)" }}>Constructeur de maisons individuelles sur-mesure dans l’Ain : zone d’intervention autour de Meximieux, Bourg-en-Bresse et Ambérieu-en-Bugey, 30 km autour de chaque ville. Plans dessinés sur-mesure, CCMI, conformité RE2020.</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "26px" }}>

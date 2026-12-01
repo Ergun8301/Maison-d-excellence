@@ -208,6 +208,14 @@ export default function Site({
   const [formNature, setFormNature] = useState('Construction neuve');
   const [formMessage, setFormMessage] = useState('');
 
+  // Rechargement : le navigateur rouvrait la page au milieu du premier écran
+  // (révélations et parallaxe pas encore en place → bande vide sous la photo).
+  // Sans ancre dans l'adresse, on repart toujours du haut.
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!window.location.hash) window.scrollTo(0, 0);
+  }, []);
+
   // Effets de la maquette : barre au scroll, révélations, parallaxe, cartes.
   useEffect(() => {
     const rt = new SiteRuntime(page);
@@ -248,7 +256,13 @@ export default function Site({
     (view: string, e?: MouseEvent) => {
       e?.preventDefault();
       setMenuOpen(false);
-      router.push(ROUTES[view] ?? '/');
+      const cible = ROUTES[view] ?? '/';
+      // Déjà sur la page visée (ex. logo cliqué en bas de l'accueil) : on remonte en haut.
+      if (typeof window !== 'undefined' && window.location.pathname.replace(/\/$/, '') === cible.replace(/\/$/, '')) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      router.push(cible);
     },
     [router]
   );
@@ -521,11 +535,11 @@ export default function Site({
 
   return (
     <div
+      className="me-site"
       style={{
         fontFamily: "'Manrope',system-ui,sans-serif",
         color: '#111412',
         background: '#F7F7F4',
-        overflowX: 'hidden',
         position: 'relative',
       }}
     >

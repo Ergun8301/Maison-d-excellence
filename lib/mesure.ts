@@ -145,6 +145,8 @@ function brancherEvenements(): void {
       if (/(^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\/)|^whatsapp:/i.test(href)) {
         return envoyer('click_whatsapp', libelle);
       }
+      // Barre / panneau de prix du simulateur de l'accueil (components/SimulateurPrix.tsx).
+      if (el.closest('.me-sim-prix')) return envoyer('bandeau_prix', libelle);
       if (href.endsWith('#estimation') || CTA.test(libelle)) envoyer('cta_estimation', libelle);
     },
     { capture: true, passive: true }
