@@ -15,6 +15,10 @@ import { LOCALES_EXTENSION } from '@/lib/data/locales-extension';
  * terrain, générées à partir des mêmes données que le reste du site pour
  * qu'une fiche ajoutée quelque part n'ait pas besoin d'être répétée ici.
  *
+ * Pas de date `lastmod` : elle était recalculée à chaque mise en ligne, donc
+ * fausse pour les pages qui n'avaient pas changé, et Google ignore une date
+ * qui n'est pas fiable. Mieux vaut aucune date qu'une date trompeuse.
+ *
  * `changeFrequency` et `priority` sont des indications, pas des ordres :
  * Google explore à son rythme quoi qu'il arrive. Elles restent posées parce
  * qu'elles ne coûtent rien et qu'elles peuvent influencer l'ordre de passage.
@@ -37,18 +41,14 @@ const PAGES_FIXES: { chemin: string; priorite: number; frequence: MetadataRoute.
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const maintenant = new Date();
-
   const fixes = PAGES_FIXES.map(({ chemin, priorite, frequence }) => ({
     url: `${SITE_URL}${chemin}`,
-    lastModified: maintenant,
     changeFrequency: frequence,
     priority: priorite,
   }));
 
   const articles = ARTICLES.map((a) => ({
     url: `${SITE_URL}/blog/${a.slug}`,
-    lastModified: maintenant,
     changeFrequency: 'monthly' as const,
     priority: 0.5,
   }));
@@ -58,21 +58,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // site. Les trois pôles passent avant les communes qu'ils couvrent.
   const locales = LOCALES.map((l) => ({
     url: `${SITE_URL}/${l.slug}`,
-    lastModified: maintenant,
     changeFrequency: 'monthly' as const,
     priority: l.pole ? 0.6 : 0.7,
   }));
 
   const extensions = LOCALES_EXTENSION.map((l) => ({
     url: `${SITE_URL}/${l.slug}`,
-    lastModified: maintenant,
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));
 
   const terrains = TERRAINS.map((t) => ({
     url: `${SITE_URL}/terrains/${t.slug}`,
-    lastModified: maintenant,
     changeFrequency: 'weekly' as const,
     priority: 0.5,
   }));
