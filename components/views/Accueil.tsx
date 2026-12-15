@@ -34,10 +34,10 @@ export default function Accueil(v: Vals) {
                 <span className="me-star-dot" style={{ position: "absolute", left: "50%", top: "0", width: "2px", height: "44%", marginLeft: "-1px", borderRadius: "2px", background: "linear-gradient(180deg,rgba(255,231,183,0) 0%,#FFE7B7 42%,#FFF7E6 58%,rgba(255,231,183,0) 100%)", boxShadow: "0 0 16px 4px rgba(255,214,150,0.5)" }}></span>
               </span>
               <h1 data-reveal="mask" data-delay="120" className="me-hero-h1" style={{ margin: "0", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", gap: "0 0.24em", maxWidth: "20ch", color: "#FFFFFF", fontFamily: "'Cormorant Garamond',serif", fontWeight: "300", fontSize: "clamp(36px,5.6vw,80px)", lineHeight: "1.22", letterSpacing: "-0.012em", textShadow: "0 4px 40px rgba(11,13,12,0.5)" }}>
-                <span className="me-w"><span>Votre</span></span>
-                <span className="me-w"><span>maison,</span></span>
-                <span className="me-w"><span>bâtie</span></span>
-                <span className="me-w"><span>avec</span></span>
+                <span className="me-w"><span>Votre</span></span>{" "}
+                <span className="me-w"><span>maison,</span></span>{" "}
+                <span className="me-w"><span>bâtie</span></span>{" "}
+                <span className="me-w"><span>avec</span></span>{" "}
                 <span className="me-w"><span className="me-shine" style={{ fontStyle: "italic", fontWeight: "400", textShadow: "none", filter: "drop-shadow(0 3px 18px rgba(11,13,12,0.5))" }}>Exigence.</span></span>
               </h1>
               <div data-reveal="" data-delay="380" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "clamp(10px,1.4vw,16px)", marginTop: "clamp(26px,3.2vw,40px)" }}>
