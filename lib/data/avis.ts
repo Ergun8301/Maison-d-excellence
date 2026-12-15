@@ -73,7 +73,7 @@ export const AVIS_RESERVE = [
 ] as const;
 
 /** Nombre d'avis affiché à côté de la note. Relevé sur la fiche Google. */
-export const AVIS_COUNT = 36;
+export const AVIS_COUNT = 37;
 
 /** Identifiant Google de l'établissement. */
 export const GOOGLE_PLACE_ID = 'ChIJ93t0HkWz9EcRIXzMIN2ZCAE';

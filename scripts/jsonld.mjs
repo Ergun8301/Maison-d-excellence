@@ -22,7 +22,7 @@ const doc = `/**
  *  - ajout des identifiants légaux relevés sur le Kbis (SIREN, SIRET, TVA) et
  *    de l'effectif, qui renforcent le balisage local.
  *
- * La note 5,0 sur 36 avis correspond bien à la fiche Google de l'établissement.
+ * La note 5,0 sur 37 avis correspond bien à la fiche Google de l'établissement.
  */
 export const ORGANISATION_JSONLD = ${JSON.stringify(j, null, 2)} as const;
 `;

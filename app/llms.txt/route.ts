@@ -61,7 +61,7 @@ export function GET(): Response {
   chantier avec pénalités de retard, garantie de livraison à prix et délais convenus
 - Garanties : parfait achèvement (1 an), biennale (2 ans), décennale (10 ans),
   assurance dommages-ouvrage
-- Avis : 5,0 sur 5 pour 36 avis Google
+- Avis : 5,0 sur 5 pour 37 avis Google
 
 ## Pages
 
